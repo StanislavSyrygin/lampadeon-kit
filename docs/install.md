@@ -4,13 +4,13 @@ audience: volunteers
 covers: .claude-plugin/**, plugins/lampadeon/.claude-plugin/**, plugins/lampadeon/.mcp.json, plugins/lampadeon/skills/setup/**, plugins/lampadeon/skills/next/**, plugins/lampadeon/skills/submit/**, plugins/lampadeon/skills/review/**
 ---
 
-# Install and use the Claude Code plugin
+# Install and use the plugin
 
-You need Claude Code (the terminal or the **Code** tab of the desktop app), [Node.js](https://nodejs.org) 20 or newer, Git, and [GitHub CLI](https://cli.github.com) signed in to your GitHub account. Tracker access is by invitation for now.
+You need Claude Code (the terminal or the **Code** tab of the desktop app) or Codex, [Node.js](https://nodejs.org) 20 or newer, Git, and [GitHub CLI](https://cli.github.com) signed in to your GitHub account. Tracker access is by invitation for now.
 
-## Install by link
+## Claude Code: install by link
 
-In a Claude Code session:
+In a session:
 
 ```text
 /plugin marketplace add StanislavSyrygin/lampadeon-kit
@@ -22,7 +22,21 @@ In a terminal the same is `claude plugin marketplace add …` and `claude plugin
 
 **Turn on updates.** They are off by default for marketplaces like this one: run `/plugin`, open **Marketplaces**, choose `lampadeon` and enable auto-update.
 
-## Install from a file
+## Codex: install by link
+
+In a terminal:
+
+```sh
+codex plugin marketplace add StanislavSyrygin/lampadeon-kit
+codex plugin add lampadeon@lampadeon
+codex mcp login tracker
+```
+
+Update with `codex plugin marketplace upgrade lampadeon`. The skills are the same; name one in your message, for example "use the Lampadeon next skill". Codex may ask to let the pacing script use the network: it asks Codex itself for your limits.
+
+The Codex version is new and has not been used for a whole task yet.
+
+## Claude Code: install from a file
 
 If you cannot add a marketplace, download this repository as a ZIP, unpack it, and start Claude Code with the plugin's folder. It has to be named at every start and does not update itself.
 
@@ -32,8 +46,8 @@ claude --plugin-dir lampadeon-kit-main/plugins/lampadeon
 
 ## First run
 
-1. Run `/mcp`, choose `plugin:lampadeon:tracker` and sign in to the tracker.
-2. Run `/lampadeon:setup`. It checks the tools and asks how fast Lampadeon may use your weekly limit ([pacing](pacing.md)).
+1. In Claude Code run `/mcp`, choose `plugin:lampadeon:tracker` and sign in to the tracker.
+2. Run `/lampadeon:setup` (in Codex, ask for the Lampadeon setup skill). It checks the tools and asks how fast Lampadeon may use your weekly limit ([pacing](pacing.md)).
 
 ## The loop
 
@@ -45,7 +59,7 @@ claude --plugin-dir lampadeon-kit-main/plugins/lampadeon
 | `/lampadeon:review` | For the team: reviews a task criterion by criterion, then asks for your verdict |
 | `/lampadeon:pace` | Says whether there is room for a task now, and when there next will be |
 
-Open Claude Code in a clone of the task's repository. You start every step; nothing runs on its own. A task is yours for 1 to 7 days, depending on its size; if you do not submit or return it by then, others can take it. Nobody reviews or closes their own task: another person does.
+Open your tool in a clone of the task's repository. You start every step; nothing runs on its own. A task is yours for 1 to 7 days, depending on its size; if you do not submit or return it by then, others can take it. Nobody reviews or closes their own task: another person does.
 
 ## What leaves your computer
 

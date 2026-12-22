@@ -8,7 +8,7 @@ allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/skills/pace/scripts/pace.mjs" *)
 
 Hand in the Lampadeon task being worked on. Speak the volunteer's language. Argument: $ARGUMENTS
 
-`PACE` below stands for `node "${CLAUDE_PLUGIN_ROOT}/skills/pace/scripts/pace.mjs"`. The task key is in the branch name, `lampadeon/<key>`. If the branch has another name, ask which task this is. Find the task under `current` in the tracker's `pool_next`; it must be In Progress.
+`PACE` below stands for `node "${CLAUDE_PLUGIN_ROOT}/skills/pace/scripts/pace.mjs"`. If that path still shows `${CLAUDE_PLUGIN_ROOT}`, use the plugin's own folder instead: the one that holds `skills/`, two levels above this file. The task key is in the branch name, `lampadeon/<key>`. If the branch has another name, ask which task this is. Find the task under `current` in the tracker's `pool_next`; it must be In Progress.
 
 ## Hand in
 

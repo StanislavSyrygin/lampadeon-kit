@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { WEEK, decide, elapsed, fitsAt, limitAt, parseUsage, typicalCost } from '../plugins/lampadeon/skills/pace/scripts/rules.mjs';
+import { WEEK, decide, elapsed, fitsAt, limitAt, typicalCost } from '../plugins/lampadeon/skills/pace/scripts/rules.mjs';
 
 // The week resets on Monday at 9:00; it is Thursday, 21:00: half has passed.
 const reset = Date.parse('2027-01-11T09:00:00Z');
@@ -75,29 +75,4 @@ test('the typical cost is the middle of the last ten', () => {
   assert.equal(typicalCost([]), 3);
   assert.equal(typicalCost([1, 9, 2]), 2);
   assert.equal(typicalCost([90, 90, ...Array(10).fill(4)]), 4);
-});
-
-const report = (limits) => [
-  JSON.stringify({ type: 'system' }),
-  JSON.stringify({ type: 'assistant', usage_report: { rate_limits: limits && { limits } } }),
-].join('\n');
-
-test('usage is read from the /usage report', () => {
-  const text = report([
-    { kind: 'session', percent: 12, resets_at: '2027-01-07T23:00:00Z' },
-    { kind: 'weekly_all', percent: 30, resets_at: '2027-01-11T09:00:00Z' },
-    { kind: 'weekly_scoped', percent: 55, resets_at: '2027-01-11T09:00:00Z', scope: { model: { display_name: 'Opus' } } },
-  ]);
-  const usage = parseUsage(text);
-  assert.equal(usage.session.percent, 12);
-  assert.deepEqual(usage.weekly.map((m) => m.percent), [30, 55]);
-  assert.equal(usage.weekly[0].resetsAt, reset);
-  assert.equal(parseUsage(text, 'sonnet').weekly.length, 1);
-  assert.equal(parseUsage(text, 'opus').weekly.length, 2);
-});
-
-test('a report without limits is no data', () => {
-  assert.equal(parseUsage(report(null)), null);
-  assert.equal(parseUsage(report([])), null);
-  assert.equal(parseUsage('not json usage_report'), null);
 });

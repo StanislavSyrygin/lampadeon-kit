@@ -30,5 +30,6 @@ for (const name of names) {
 test('skills that write to the tracker or GitHub start only by hand', () => {
   for (const name of ['setup', 'next', 'submit', 'review']) {
     assert.match(read(new URL(`${name}/SKILL.md`, skillsDir)), /^disable-model-invocation: true$/m);
+    assert.match(read(new URL(`${name}/agents/openai.yaml`, skillsDir)), /allow_implicit_invocation: false/);
   }
 });

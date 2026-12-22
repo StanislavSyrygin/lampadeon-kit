@@ -8,7 +8,7 @@ allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/skills/pace/scripts/pace.mjs" *)
 
 Take one Lampadeon task and do it with the volunteer. Speak their language. Requested task, if any: $ARGUMENTS
 
-`PACE` below stands for `node "${CLAUDE_PLUGIN_ROOT}/skills/pace/scripts/pace.mjs"`.
+`PACE` below stands for `node "${CLAUDE_PLUGIN_ROOT}/skills/pace/scripts/pace.mjs"`. If that path still shows `${CLAUDE_PLUGIN_ROOT}`, use the plugin's own folder instead: the one that holds `skills/`, two levels above this file.
 
 ## 1. Is there room?
 
@@ -17,7 +17,7 @@ Run `PACE config`. If `configured` is false, ask the volunteer to run `/lampadeo
 Run `PACE check`.
 - `go`: continue.
 - `wait`: give the reason and the next possible start in local time. Continue only if the volunteer says to start anyway; it is their limit.
-- `unknown`: ask for the weekly percentage and its reset time from `/usage`, and repeat with `--used` and `--resets`. If they do not want to give them, continue only on their word.
+- `unknown`: ask for the weekly percentage and its reset time from `/usage` (Claude Code) or `/status` (Codex), and repeat with `--used` and `--resets`. If they do not want to give them, continue only on their word.
 
 ## 2. Choose
 

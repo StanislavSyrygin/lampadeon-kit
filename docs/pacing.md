@@ -25,7 +25,7 @@ A task starts when the reserve covers a typical task: the middle cost of your la
 
 ## Where the numbers come from
 
-- The script asks Claude Code for its `/usage` report. No model runs and nothing is spent. The report's format is experimental and may change.
+- The script asks the tool you use: Claude Code for its `/usage` report, Codex for its rate limits. No model runs and nothing is spent. Claude Code's report format is experimental and may change.
 - If the report has no limits (an API key, some plans, some environments), the plugin asks you for the percentage and the reset time. It never guesses: without data the answer is `unknown`, not `go`.
 - A task's cost is the change in the weekly percentage from its start to its end. Other work done at the same time is counted in. A task that spans a reset gets no cost.
 
