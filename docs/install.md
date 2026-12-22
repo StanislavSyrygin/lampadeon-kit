@@ -39,13 +39,13 @@ claude --plugin-dir lampadeon-kit-main/plugins/lampadeon
 
 | Command | What it does |
 |---|---|
-| `/lampadeon:next` | Checks the pace, offers up to three tasks, takes the one you choose and starts it with you. `/lampadeon:next t12` takes that task |
+| `/lampadeon:next` | Checks the pace, offers up to three free tasks your level admits, and starts the one you choose. `/lampadeon:next t12` takes that task |
 | `/lampadeon:submit` | Checks the result, shows you the changes, and after your yes opens a pull request and moves the task to review |
 | `/lampadeon:submit drop` | Returns the task with a note on what was done |
-| `/lampadeon:review` | Reviews a task that waits for you: criteria one by one, then your verdict |
+| `/lampadeon:review` | For the team: reviews a task criterion by criterion, then asks for your verdict |
 | `/lampadeon:pace` | Says whether there is room for a task now, and when there next will be |
 
-Open Claude Code in a clone of the task's repository. You start every step; nothing runs on its own. Nobody reviews or closes their own task: another person does.
+Open Claude Code in a clone of the task's repository. You start every step; nothing runs on its own. A task is yours for 1 to 7 days, depending on its size; if you do not submit or return it by then, others can take it. Nobody reviews or closes their own task: another person does.
 
 ## What leaves your computer
 

@@ -39,7 +39,7 @@ The "Done when" lines also go into the tracker's checklist, one item each.
 | C1 | Under an hour, one or two files | 24 hours |
 | C2 | One or two hours, one part of the project | 3 days |
 | C3 | A day, several parts | 7 days |
-| C4 | Longer: split it | — |
+| C4 | Longer: split it if you can | 7 days |
 
 | Risk | Meaning |
 |---|---|
@@ -48,7 +48,7 @@ The "Done when" lines also go into the tracker's checklist, one item each.
 | R2 | Touches users, money, accounts or an organisation's data formats |
 | R3 | Secrets, personal data, production. Not for the volunteer pool |
 
-Return times and classes are a first version. The tracker does not enforce them yet.
+In the tracker the classes are labels: one of `r0`–`r2` and one of `c1`–`c4`. A task without both is not offered to anyone. Set the assignee to `pool` to publish it. The classes and times are a first version.
 
 ## Before publishing
 
