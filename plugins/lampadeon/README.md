@@ -2,4 +2,9 @@
 
 For [Lampadeon](https://lampadeon.org) volunteers: people who do tasks for non-profit projects themselves, with their own AI tools.
 
-`/lampadeon:pace` tells whether your plan's weekly limit leaves room for a Lampadeon task now, and when it next will. It needs Node.js 20 or newer. Your settings and usage stay on your computer.
+- `/lampadeon:setup` checks the tools and saves your settings.
+- `/lampadeon:next` takes a task from the tracker and starts it with you.
+- `/lampadeon:submit` hands it in as a pull request, or returns it.
+- `/lampadeon:pace` tells whether your plan's weekly limit leaves room for a task.
+
+It needs Node.js 20 or newer, Git and GitHub CLI, and connects to the Lampadeon tracker at `tracker.lampadeon.org`. Your settings and usage stay on your computer. Installation: [docs/install.md](https://github.com/StanislavSyrygin/lampadeon-kit/blob/main/docs/install.md).
