@@ -24,3 +24,15 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
+
+  plugin:
+    name: Plugin manifests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --global @anthropic-ai/claude-code@2
+      - run: claude plugin validate .
+      - run: claude plugin validate plugins/lampadeon

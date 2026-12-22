@@ -1,0 +1,36 @@
+---
+status: active
+audience: volunteers
+covers: plugins/lampadeon/skills/pace/**
+---
+
+# Pacing: when a Lampadeon task may start
+
+Your AI plan has a weekly limit, and your own work comes first. Before a task starts, the plugin compares how much of the week has passed with how much of the limit is used.
+
+**The even line.** If half of the week has passed, an even pace has used 50%. Each strategy draws its line relative to that:
+
+| Strategy | Line | Never above | Does not start if the 5-hour window is over | Lampadeon's share of the week |
+|---|---|---|---|---|
+| `cautious` (default) | even − 10 points | 85% | 40% | 10% |
+| `even` | even | 90% | 60% | 20% |
+| `active` | even + 20 points | 95% | 80% | 40% |
+| `remainder` | closed until 36 hours before the reset | 90% | 60% | 30% |
+
+These numbers are starting guesses; they will change with measurements.
+
+**Example.** The limit resets on Monday at 9:00. It is Thursday, 21:00: 50% of the week has passed, and 42% is used. `cautious` waits, because its line is at 40. `even` has 8 points of reserve, `active` 28.
+
+A task starts when the reserve covers a typical task: the middle cost of your last ten, or 3 points before there are any. With several weekly limits (some models have their own), every one has to allow the task.
+
+## Where the numbers come from
+
+- The script asks Claude Code for its `/usage` report. No model runs and nothing is spent. The report's format is experimental and may change.
+- If the report has no limits (an API key, some plans, some environments), the plugin asks you for the percentage and the reset time. It never guesses: without data the answer is `unknown`, not `go`.
+- A task's cost is the change in the weekly percentage from its start to its end. Other work done at the same time is counted in. A task that spans a reset gets no cost.
+
+## What is stored
+
+`~/.lampadeon/config.json` holds your settings and `~/.lampadeon/ledger.jsonl` the measurements. They stay on your computer: Lampadeon never sees your plan or your usage. Delete the folder to forget everything.
+
+The rules only advise. A task you start by hand can start against the advice.

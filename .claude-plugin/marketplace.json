@@ -1,0 +1,12 @@
+{
+  "name": "lampadeon",
+  "description": "Plugins for Lampadeon volunteers",
+  "owner": { "name": "Lampadeon" },
+  "plugins": [
+    {
+      "name": "lampadeon",
+      "source": "./plugins/lampadeon",
+      "description": "Take a Lampadeon task, do it with your own AI tool, submit it as a pull request, and keep within your plan's weekly limit."
+    }
+  ]
+}
