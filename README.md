@@ -13,6 +13,7 @@ The first tool is a plugin for Claude Code. It takes a task from the tracker, ha
 |---|---|
 | [docs/install.md](docs/install.md) | Installing and using the plugin |
 | [docs/pacing.md](docs/pacing.md) | How it respects your weekly limit |
+| [docs/task-template.md](docs/task-template.md) | How to write a task a volunteer can do |
 | [plugins/lampadeon](plugins/lampadeon/README.md) | The plugin |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to hand in a change |
 | [docs/checks.md](docs/checks.md) | The checks every pull request passes |
