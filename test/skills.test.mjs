@@ -33,3 +33,10 @@ test('skills that write to the tracker or GitHub start only by hand', () => {
     assert.match(read(new URL(`${name}/agents/openai.yaml`, skillsDir)), /allow_implicit_invocation: false/);
   }
 });
+
+test('next takes one offered task, and declines only on the volunteer\'s word', () => {
+  const text = read(new URL('next/SKILL.md', skillsDir));
+  assert.match(text, /`pool_next` with `decline`/);
+  assert.match(text, /Never decline on your own/);
+  assert.match(text, /`pool_about`/);
+});
