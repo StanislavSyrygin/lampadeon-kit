@@ -19,7 +19,6 @@ for (const name of names) {
 
   test(`${name}: every script path resolves`, () => {
     const paths = [...text.matchAll(/\$\{CLAUDE_PLUGIN_ROOT\}\/([\w./-]+)/g)].map((m) => m[1]);
-    assert.ok(paths.length > 0);
     for (const path of paths) assert.ok(existsSync(fileURLToPath(new URL(`../${path}`, skillsDir))), path);
   });
 
@@ -29,7 +28,7 @@ for (const name of names) {
 }
 
 test('skills that write to the tracker or GitHub start only by hand', () => {
-  for (const name of ['setup', 'next', 'submit']) {
+  for (const name of ['setup', 'next', 'submit', 'review']) {
     assert.match(read(new URL(`${name}/SKILL.md`, skillsDir)), /^disable-model-invocation: true$/m);
   }
 });

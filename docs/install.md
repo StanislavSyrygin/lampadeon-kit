@@ -1,7 +1,7 @@
 ---
 status: active
 audience: volunteers
-covers: .claude-plugin/**, plugins/lampadeon/.claude-plugin/**, plugins/lampadeon/.mcp.json, plugins/lampadeon/skills/setup/**, plugins/lampadeon/skills/next/**, plugins/lampadeon/skills/submit/**
+covers: .claude-plugin/**, plugins/lampadeon/.claude-plugin/**, plugins/lampadeon/.mcp.json, plugins/lampadeon/skills/setup/**, plugins/lampadeon/skills/next/**, plugins/lampadeon/skills/submit/**, plugins/lampadeon/skills/review/**
 ---
 
 # Install and use the Claude Code plugin
@@ -42,9 +42,10 @@ claude --plugin-dir lampadeon-kit-main/plugins/lampadeon
 | `/lampadeon:next` | Checks the pace, offers up to three tasks, takes the one you choose and starts it with you. `/lampadeon:next t12` takes that task |
 | `/lampadeon:submit` | Checks the result, shows you the changes, and after your yes opens a pull request and moves the task to review |
 | `/lampadeon:submit drop` | Returns the task with a note on what was done |
+| `/lampadeon:review` | Reviews a task that waits for you: criteria one by one, then your verdict |
 | `/lampadeon:pace` | Says whether there is room for a task now, and when there next will be |
 
-Open Claude Code in a clone of the task's repository. You start every step; nothing runs on its own. The plugin never merges and never closes a task: another person reviews it.
+Open Claude Code in a clone of the task's repository. You start every step; nothing runs on its own. Nobody reviews or closes their own task: another person does.
 
 ## What leaves your computer
 
