@@ -2,13 +2,19 @@
 
 Tools for [Lampadeon](https://lampadeon.org) volunteers: people who do tasks for non-profit projects themselves, with their own AI tools.
 
-The first tool is a plugin for Claude Code. It is being built.
+The first tool is a plugin for Claude Code. It takes a task from the tracker, hands it in as a pull request, and keeps within your plan's weekly limit:
+
+```text
+/plugin marketplace add StanislavSyrygin/lampadeon-kit
+/plugin install lampadeon@lampadeon
+```
 
 | Path | Contents |
 |---|---|
-| [CONTRIBUTING.md](CONTRIBUTING.md) | How to hand in a change |
+| [docs/install.md](docs/install.md) | Installing and using the plugin |
+| [docs/pacing.md](docs/pacing.md) | How it respects your weekly limit |
 | [plugins/lampadeon](plugins/lampadeon/README.md) | The plugin |
-| [docs/pacing.md](docs/pacing.md) | How the plugin respects your weekly limit |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to hand in a change |
 | [docs/checks.md](docs/checks.md) | The checks every pull request passes |
 
 License: [Apache-2.0](LICENSE).

@@ -1,0 +1,35 @@
+// What the skills tell Claude to run has to exist.
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const skillsDir = new URL('../plugins/lampadeon/skills/', import.meta.url);
+const names = readdirSync(skillsDir);
+const read = (url) => readFileSync(url, 'utf8').replaceAll('\r\n', '\n');
+const script = read(new URL('pace/scripts/pace.mjs', skillsDir));
+
+for (const name of names) {
+  const dir = new URL(`${name}/`, skillsDir);
+  const text = read(new URL('SKILL.md', dir));
+
+  test(`${name}: the frontmatter names the skill`, () => {
+    assert.match(text, new RegExp(`^---\\nname: ${name}\\ndescription: \\S`));
+  });
+
+  test(`${name}: every script path resolves`, () => {
+    const paths = [...text.matchAll(/\$\{CLAUDE_PLUGIN_ROOT\}\/([\w./-]+)/g)].map((m) => m[1]);
+    assert.ok(paths.length > 0);
+    for (const path of paths) assert.ok(existsSync(fileURLToPath(new URL(`../${path}`, skillsDir))), path);
+  });
+
+  test(`${name}: every pace command exists`, () => {
+    for (const [, command] of text.matchAll(/(?:`PACE|pace\.mjs") (\w+)/g)) assert.ok(script.includes(`'${command}'`), command);
+  });
+}
+
+test('skills that write to the tracker or GitHub start only by hand', () => {
+  for (const name of ['setup', 'next', 'submit']) {
+    assert.match(read(new URL(`${name}/SKILL.md`, skillsDir)), /^disable-model-invocation: true$/m);
+  }
+});

@@ -1,0 +1,51 @@
+---
+status: active
+audience: volunteers
+covers: .claude-plugin/**, plugins/lampadeon/.claude-plugin/**, plugins/lampadeon/.mcp.json, plugins/lampadeon/skills/setup/**, plugins/lampadeon/skills/next/**, plugins/lampadeon/skills/submit/**
+---
+
+# Install and use the Claude Code plugin
+
+You need Claude Code (the terminal or the **Code** tab of the desktop app), [Node.js](https://nodejs.org) 20 or newer, Git, and [GitHub CLI](https://cli.github.com) signed in to your GitHub account. Tracker access is by invitation for now.
+
+## Install by link
+
+In a Claude Code session:
+
+```text
+/plugin marketplace add StanislavSyrygin/lampadeon-kit
+/plugin install lampadeon@lampadeon
+/reload-plugins
+```
+
+In a terminal the same is `claude plugin marketplace add …` and `claude plugin install …`; the desktop app then sees the plugin too.
+
+**Turn on updates.** They are off by default for marketplaces like this one: run `/plugin`, open **Marketplaces**, choose `lampadeon` and enable auto-update.
+
+## Install from a file
+
+If you cannot add a marketplace, download this repository as a ZIP, unpack it, and start Claude Code with the plugin's folder. It has to be named at every start and does not update itself.
+
+```sh
+claude --plugin-dir lampadeon-kit-main/plugins/lampadeon
+```
+
+## First run
+
+1. Run `/mcp`, choose `plugin:lampadeon:tracker` and sign in to the tracker.
+2. Run `/lampadeon:setup`. It checks the tools and asks how fast Lampadeon may use your weekly limit ([pacing](pacing.md)).
+
+## The loop
+
+| Command | What it does |
+|---|---|
+| `/lampadeon:next` | Checks the pace, offers up to three tasks, takes the one you choose and starts it with you. `/lampadeon:next t12` takes that task |
+| `/lampadeon:submit` | Checks the result, shows you the changes, and after your yes opens a pull request and moves the task to review |
+| `/lampadeon:submit drop` | Returns the task with a note on what was done |
+| `/lampadeon:pace` | Says whether there is room for a task now, and when there next will be |
+
+Open Claude Code in a clone of the task's repository. You start every step; nothing runs on its own. The plugin never merges and never closes a task: another person reviews it.
+
+## What leaves your computer
+
+The tracker gets the task's status, your comments and the pull request's link. GitHub gets your branch and pull request. Your plan, limits, settings and AI credentials go nowhere.
