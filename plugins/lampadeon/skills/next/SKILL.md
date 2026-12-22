@@ -21,18 +21,17 @@ Run `PACE check`.
 
 ## 2. Choose
 
-If a task key was given, read it with the tracker's `task_get`. Otherwise call `whoami`, then `tasks_query` with `view: board`, `status: Selected`, `label` from the settings (leave it out for `any`), and `assignee` from the settings (for `me`, the participant `whoami` names). Skip tasks with `blocked_by_open` above 0. Offer up to three, highest priority first, each in one line, and let the volunteer choose.
+Call the tracker's `pool_next`. It answers the volunteer's level, `current` (tasks they already hold) and `offers` (up to three free tasks).
 
-Read the chosen task with `task_get`. It must be in Selected. Before starting, make sure these are known, and ask the volunteer for what the task does not say:
-- the goal, and how it will be checked;
-- the repository, and which paths may change;
-- what to hand in.
+- A current task In Progress comes first: name it and its `due_at`, and offer to go on with it. Its comments say why it was returned, if it was.
+- Otherwise show the offers, each in one line, and let the volunteer choose. If a task key was given, take that one.
+- No offers: give the `note` and stop.
 
-Restate them in a few lines and get a yes.
+Before taking a task, make sure its text says the goal, how it will be checked, where the work goes and what to hand in. Restate them in a few lines, ask the volunteer about what is missing, and get a yes.
 
 ## 3. Start
 
-1. `task_transition` to In Progress. If the tracker refuses, report the rule it names and stop. Do not retry or work around it.
+1. `pool_claim` with the key. If the tracker refuses, report the rule it names. Do not retry the same call or work around it. Tell the volunteer until when the task is theirs (`due_at`, local time).
 2. `PACE start <key>`, with the same `--used` and `--resets` if they were typed in. A failure here does not stop the work.
 3. In the task's repository, with a clean working tree, create the branch `lampadeon/<key>` from the up-to-date default branch.
 

@@ -1,7 +1,7 @@
 {
   "name": "lampadeon",
   "displayName": "Lampadeon",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Take a Lampadeon task, do it with your own AI tool, submit it as a pull request, and keep within your plan's weekly limit.",
   "author": { "name": "Lampadeon", "url": "https://lampadeon.org" },
   "repository": "https://github.com/StanislavSyrygin/lampadeon-kit",

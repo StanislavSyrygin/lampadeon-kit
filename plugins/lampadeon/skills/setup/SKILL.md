@@ -15,9 +15,8 @@ Set up Lampadeon for this volunteer. Speak the volunteer's language and keep it 
    - `even`: up to the even pace. Up to 20% of the week.
    - `active`: up to 20 points above the even pace. Up to 40% of the week. Your own work may run short before the reset.
    - `remainder`: only in the last 36 hours before the weekly reset. Up to 30% of the week.
-5. Ask whose tasks to take: `me` (default), or the tracker id of another participant whose tasks this person looks after.
-6. Save: `node "${CLAUDE_PLUGIN_ROOT}/skills/pace/scripts/pace.mjs" config strategy=<name> assignee=<id>`. A different share goes in as `share=<percent>`, and a different task label as `label=<label>` or `label=any` (the default is `session`: tasks an AI session can do from their text).
-7. Try it: `node "${CLAUDE_PLUGIN_ROOT}/skills/pace/scripts/pace.mjs" check`. If the verdict is `unknown`, the plan's usage cannot be read here; explain that they will be asked for two numbers from `/usage` instead.
-8. Finish with one line: `/lampadeon:next` takes a task.
+5. Save: `node "${CLAUDE_PLUGIN_ROOT}/skills/pace/scripts/pace.mjs" config strategy=<name>`. A different share goes in as `share=<percent>`.
+6. Try it: `node "${CLAUDE_PLUGIN_ROOT}/skills/pace/scripts/pace.mjs" check`. If the verdict is `unknown`, the plan's usage cannot be read here; explain that they will be asked for two numbers from `/usage` instead.
+7. Finish with one line: `/lampadeon:next` takes a task.
 
 Usage numbers and settings stay in `~/.lampadeon` on this computer. Never write them to the tracker, a pull request or anywhere else.

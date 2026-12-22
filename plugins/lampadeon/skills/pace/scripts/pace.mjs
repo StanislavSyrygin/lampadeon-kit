@@ -21,7 +21,6 @@ const HELP = `Usage:
   pace.mjs drop <task> [usage options]
 
 Settings: strategy=${Object.keys(STRATEGIES).join('|')}  share=1..100|default
-          assignee=<tracker id>|me  label=<label>|any
 
 Usage options, when the plan's usage cannot be read automatically:
   --used <percent> --resets <date and time>  the weekly limit
@@ -37,8 +36,6 @@ const SETTINGS = {
     return v;
   },
   share: (v) => (v === 'default' ? null : percent(v, 'share', 1)),
-  assignee: (v) => word(v, 'assignee'),
-  label: (v) => word(v, 'label'),
 };
 
 function word(v, name) {
@@ -53,7 +50,7 @@ function percent(v, name, min = 0) {
 }
 
 function readConfig() {
-  const defaults = { strategy: 'cautious', share: null, assignee: 'me', label: 'session' };
+  const defaults = { strategy: 'cautious', share: null };
   if (!existsSync(CONFIG)) return { ...defaults, configured: false };
   try {
     return { ...defaults, ...JSON.parse(readFileSync(CONFIG, 'utf8')), configured: true };
