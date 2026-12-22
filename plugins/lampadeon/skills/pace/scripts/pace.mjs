@@ -2,12 +2,12 @@
 // Lampadeon's local memory: the volunteer's settings, and how much of the
 // weekly limit each task used. Everything stays in ~/.lampadeon on this
 // computer; nothing here is sent anywhere.
-import { spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { homedir, tmpdir } from 'node:os';
+import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { STRATEGIES, WEEK, decide, parseUsage, round, typicalCost } from './rules.mjs';
+import { STRATEGIES, WEEK, decide, round, typicalCost } from './rules.mjs';
+import { READERS, currentTool } from './usage.mjs';
 
 const HOME = process.env.LAMPADEON_HOME || join(homedir(), '.lampadeon');
 const CONFIG = join(HOME, 'config.json');
@@ -26,6 +26,7 @@ Usage options, when the plan's usage cannot be read automatically:
   --used <percent> --resets <date and time>  the weekly limit
   --session <percent>                        the 5-hour window
   --model <name>                             count only this model's own weekly limit
+  --tool claude|codex                        whose limits to read; found by itself
 `;
 
 class UserError extends Error {}
@@ -86,21 +87,11 @@ function record(entry) {
   appendFileSync(LEDGER, `${JSON.stringify(entry)}\n`);
 }
 
-// Claude Code sets CLAUDE_CODE_EXECPATH for the commands it runs, so this also
-// works in the desktop app, where `claude` may not be on the PATH. `/usage` is
-// answered by the client itself: no model runs.
-function readUsage(model) {
-  const args = ['-p', '/usage', '--output-format', 'stream-json', '--verbose', '--no-session-persistence', '--strict-mcp-config'];
-  const run = spawnSync(process.env.CLAUDE_CODE_EXECPATH || 'claude', args, {
-    cwd: tmpdir(), encoding: 'utf8', timeout: 60_000, windowsHide: true, input: '',
-  });
-  return run.stdout ? parseUsage(run.stdout, model) : null;
-}
-
-function usageFrom(options, now) {
+async function usageFrom(options, now) {
+  if (options.tool !== undefined && !Object.hasOwn(READERS, options.tool)) throw new UserError(`--tool is one of: ${Object.keys(READERS).join(', ')}`);
   if (options.used === undefined && options.resets === undefined) {
     if (options.session !== undefined) throw new UserError('--session goes with --used and --resets');
-    return readUsage(options.model);
+    return READERS[options.tool ?? currentTool()](options.model);
   }
   if (options.used === undefined || options.resets === undefined) throw new UserError('--used and --resets go together');
   const resetsAt = Date.parse(options.resets);
@@ -121,9 +112,9 @@ function fullest(usage) {
 
 const closings = (ledger) => ledger.filter((e) => e.event === 'finish' || e.event === 'drop');
 
-function check(options, now) {
+async function check(options, now) {
   const { strategy, share } = config([]);
-  const usage = usageFrom(options, now);
+  const usage = await usageFrom(options, now);
   const done = closings(readLedger());
   const resets = usage?.weekly.map((m) => m.resetsAt).filter(Boolean) ?? [];
   const weekStart = resets.length ? Math.min(...resets) - WEEK : now - WEEK;
@@ -156,18 +147,18 @@ function openTask(task) {
   return open;
 }
 
-function start(task, options, now) {
+async function start(task, options, now) {
   if (openTask(task)) throw new UserError(`${task} is already started`);
-  const { used, meter, resetsAt } = fullest(usageFrom(options, now));
+  const { used, meter, resetsAt } = fullest(await usageFrom(options, now));
   const entry = { event: 'start', task, at: iso(now), used, meter, resets_at: iso(resetsAt) };
   record(entry);
   return entry;
 }
 
-function close(event, task, options, now) {
+async function close(event, task, options, now) {
   const opened = openTask(task);
   if (!opened) throw new UserError(`${task} was not started here`);
-  const usage = usageFrom(options, now);
+  const usage = await usageFrom(options, now);
   const same = usage?.weekly.find((m) => m.name === opened.meter);
   // The server may report the same reset with slightly different seconds.
   const sameWeek = same?.resetsAt && opened.resets_at && Math.abs(same.resetsAt - Date.parse(opened.resets_at)) < 3600_000;
@@ -177,13 +168,13 @@ function close(event, task, options, now) {
   return entry;
 }
 
-function main(argv) {
+async function main(argv) {
   const { values: options, positionals: [command, ...rest] } = parseArgs({
     args: argv,
     allowPositionals: true,
     options: {
       used: { type: 'string' }, resets: { type: 'string' }, session: { type: 'string' },
-      model: { type: 'string' }, help: { type: 'boolean', short: 'h' },
+      model: { type: 'string' }, tool: { type: 'string' }, help: { type: 'boolean', short: 'h' },
     },
   });
   if (options.help || !command) return HELP;
@@ -199,7 +190,7 @@ function main(argv) {
 }
 
 try {
-  const out = main(process.argv.slice(2));
+  const out = await main(process.argv.slice(2));
   console.log(typeof out === 'string' ? out : JSON.stringify(out, null, 2));
 } catch (error) {
   if (!(error instanceof UserError) && !String(error.code).startsWith('ERR_PARSE_ARGS')) throw error;

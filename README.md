@@ -2,7 +2,7 @@
 
 Tools for [Lampadeon](https://lampadeon.org) volunteers: people who do tasks for non-profit projects themselves, with their own AI tools.
 
-The first tool is a plugin for Claude Code. It takes a task from the tracker, hands it in as a pull request, and keeps within your plan's weekly limit:
+The first tool is a plugin for Claude Code and Codex. It takes a task from the tracker, hands it in as a pull request, and keeps within your plan's weekly limit:
 
 ```text
 /plugin marketplace add StanislavSyrygin/lampadeon-kit

@@ -15,9 +15,9 @@ let home;
 beforeEach(() => { home = mkdtempSync(join(tmpdir(), 'lampadeon-')); });
 afterEach(() => rmSync(home, { recursive: true, force: true }));
 
-function pace(args, claude = join(home, 'missing')) {
+function pace(args, claude = join(home, 'missing'), env = {}) {
   const run = spawnSync(process.execPath, [SCRIPT, ...args], {
-    encoding: 'utf8', env: { ...process.env, LAMPADEON_HOME: home, CLAUDE_CODE_EXECPATH: claude },
+    encoding: 'utf8', env: { ...process.env, LAMPADEON_HOME: home, CLAUDECODE: '1', CLAUDE_CODE_EXECPATH: claude, ...env },
   });
   return { status: run.status, error: run.stderr, out: run.status === 0 ? JSON.parse(run.stdout) : null };
 }
@@ -35,12 +35,13 @@ test('a wrong setting or number is refused', () => {
   for (const args of [
     ['config', 'strategy=fast'], ['config', 'share=0'], ['config', 'toString=1'], ['nothing'],
     ['check', '--used', '140', '--resets', resets], ['check', '--used', '10'],
-    ['check', '--used', '10', '--resets', '2020-01-01'], ['check', '--unknown'],
+    ['check', '--used', '10', '--resets', '2020-01-01'], ['check', '--unknown'], ['check', '--tool', 'other'],
   ]) assert.equal(pace(args).status, 2, args.join(' '));
 });
 
-test('without Claude Code the verdict is unknown', () => {
+test('without the AI tool the verdict is unknown', () => {
   assert.equal(pace(['check']).out.verdict, 'unknown');
+  assert.equal(pace(['check', '--tool', 'codex'], undefined, { LAMPADEON_CODEX: join(home, 'missing') }).out.verdict, 'unknown');
 });
 
 test('a finished task is measured and counts towards the share', () => {
@@ -60,12 +61,27 @@ test('a task that spans a reset has no measured cost', () => {
   assert.equal(pace(['finish', 't1', '--used', '2', '--resets', later]).out.cost, null);
 });
 
+function standIn(name, script) {
+  const file = join(home, name);
+  writeFileSync(file, `#!/usr/bin/env node\n${script}`);
+  chmodSync(file, 0o755);
+  return file;
+}
+
 test('usage is read from Claude Code', { skip: process.platform === 'win32' }, () => {
-  const fake = join(home, 'claude');
   const message = { type: 'assistant', usage_report: { rate_limits: { limits: [{ kind: 'weekly_all', percent: 5, resets_at: resets }] } } };
-  writeFileSync(fake, `#!/bin/sh\necho '${JSON.stringify(message)}'\n`);
-  chmodSync(fake, 0o755);
-  const { out } = pace(['check'], fake);
+  const { out } = pace(['check'], standIn('claude', `console.log('${JSON.stringify(message)}')`));
   assert.equal(out.verdict, 'go');
   assert.equal(out.weekly[0].used, 5);
+});
+
+test('usage is read from Codex, which answers while its input is open', { skip: process.platform === 'win32' }, () => {
+  const result = { rateLimits: { primary: null, secondary: { usedPercent: 7, windowDurationMins: 10080, resetsAt: Math.floor(Date.parse(resets) / 1000) } } };
+  const codex = standIn('codex', `
+    process.stdin.on('end', () => process.exit());
+    require('node:readline').createInterface({ input: process.stdin }).on('line', (line) => {
+      if (JSON.parse(line).id === 2) setTimeout(() => console.log('${JSON.stringify({ id: 2, result })}'), 200);
+    });`);
+  const { out } = pace(['check'], undefined, { CLAUDECODE: '', LAMPADEON_CODEX: codex });
+  assert.equal(out.weekly[0].used, 7);
 });

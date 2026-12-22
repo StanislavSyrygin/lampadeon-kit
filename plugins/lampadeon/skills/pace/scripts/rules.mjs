@@ -91,30 +91,3 @@ export function decide({ strategy, share, usage, spent, cost, now }) {
 }
 
 export const round = (n) => Math.round(n * 10) / 10;
-
-/** Usage from the messages of `claude -p "/usage" --output-format stream-json`. */
-export function parseUsage(text, model = null) {
-  let limits = null;
-  for (const line of text.split('\n')) {
-    if (!line.includes('usage_report')) continue;
-    try {
-      limits = JSON.parse(line).usage_report?.rate_limits?.limits ?? limits;
-    } catch { /* not a message */ }
-  }
-  if (!Array.isArray(limits)) return null;
-  const weekly = [];
-  let session = null;
-  for (const row of limits) {
-    if (typeof row?.percent !== 'number') continue;
-    const at = Date.parse(row.resets_at ?? '');
-    const resetsAt = Number.isNaN(at) ? null : at;
-    if (row.kind === 'session') {
-      session = { percent: row.percent, resetsAt };
-    } else if (String(row.kind).startsWith('weekly')) {
-      const scope = row.scope?.model?.display_name ?? null;
-      if (scope && model && !scope.toLowerCase().includes(model.toLowerCase())) continue;
-      weekly.push({ name: scope ? `Week, ${scope}` : 'Week, all models', percent: row.percent, resetsAt });
-    }
-  }
-  return weekly.length ? { weekly, session } : null;
-}
