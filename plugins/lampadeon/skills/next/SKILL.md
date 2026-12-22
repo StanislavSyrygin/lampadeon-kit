@@ -19,12 +19,15 @@ Run `PACE check`.
 - `wait`: give the reason and the next possible start in local time. Continue only if the volunteer says to start anyway; it is their limit.
 - `unknown`: ask for the weekly percentage and its reset time from `/usage` (Claude Code) or `/status` (Codex), and repeat with `--used` and `--resets`. If they do not want to give them, continue only on their word.
 
-## 2. Choose
+## 2. Look at the task
 
-Call the tracker's `pool_next`. It answers the volunteer's level, `current` (tasks they already hold) and `offers` (up to three free tasks).
+Call the tracker's `pool_next`. It answers the volunteer's level, `current` (tasks they already hold) and `offers` (a list with one free task, which the tracker chose for them out of all projects).
 
 - A current task In Progress comes first: name it and its `due_at`, and offer to go on with it. Its comments say why it was returned, if it was.
-- Otherwise show the offers, each in one line, and let the volunteer choose. If a task key was given, take that one.
+- If a task key was given, take that one.
+- Otherwise show the offered task and ask whether they take it. If the list has more than one, let them choose.
+- They do not want it: ask why in one short question, which they may skip. Call `pool_next` with `decline` (its key) and, if they gave one, `reason`, and show the next task. A decline costs them nothing. Never decline on your own. If the tracker does not know `decline`, say so and stop.
+- They ask whom the task helps: call `pool_about` with its key. Do not name the project unasked.
 - No offers: give the `note` and stop.
 
 Before taking a task, make sure its text says the goal, how it will be checked, where the work goes and what to hand in. Restate them in a few lines, ask the volunteer about what is missing, and get a yes.

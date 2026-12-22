@@ -53,7 +53,7 @@ claude --plugin-dir lampadeon-kit-main/plugins/lampadeon
 
 | Command | What it does |
 |---|---|
-| `/lampadeon:next` | Checks the pace, offers up to three free tasks your level admits, and starts the one you choose. `/lampadeon:next t12` takes that task |
+| `/lampadeon:next` | Checks the pace, shows one free task that fits your level, and starts it after your yes. Say no and you get another; ask whom it helps and you are told. `/lampadeon:next t12` takes that task |
 | `/lampadeon:submit` | Checks the result, shows you the changes, and after your yes opens a pull request and moves the task to review |
 | `/lampadeon:submit drop` | Returns the task with a note on what was done |
 | `/lampadeon:review` | For the team: reviews a task criterion by criterion, then asks for your verdict |
