@@ -6,7 +6,7 @@ covers: .github/checks/**, .github/workflows/**
 
 # Repository checks
 
-Every pull request runs `PR checks` (the rules below) and `CI` (the tests). Errors fail the run; warnings show as annotations.
+Every pull request runs `PR checks` (the rules below) and `CI` (the tests on Linux and Windows, and `claude plugin validate`). Errors fail the run; warnings show as annotations.
 
 | Check | Fails | Warns |
 |---|---|---|
