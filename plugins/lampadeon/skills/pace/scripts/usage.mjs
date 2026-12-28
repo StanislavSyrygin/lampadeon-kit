@@ -2,7 +2,7 @@
 // without running a model. Each reader answers
 // { weekly: [{ name, percent, resetsAt }], session: { percent, resetsAt } | null }
 // or null when there are no limits to read.
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { createInterface } from 'node:readline';
 
@@ -47,12 +47,13 @@ export function parseCodex(result) {
   return weekly.length ? { weekly, session } : null;
 }
 
+// On Windows an npm-installed command is a .cmd file, which only a shell starts. The arguments are fixed.
+const options = (command) => ({ cwd: tmpdir(), shell: process.platform === 'win32' && !/\.exe$/i.test(command), windowsHide: true });
+
 /** Runs a command, gives each JSON line it prints to `onMessage`, and stops when that answers something. */
 function talk(command, args, { input = [], onMessage }) {
   return new Promise((resolve) => {
-    // On Windows an npm-installed command is a .cmd file, which only a shell starts. The arguments are fixed.
-    const shell = process.platform === 'win32' && !/\.exe$/i.test(command);
-    const child = spawn(command, args, { cwd: tmpdir(), shell, windowsHide: true, stdio: ['pipe', 'pipe', 'ignore'] });
+    const child = spawn(command, args, { ...options(command), stdio: ['pipe', 'pipe', 'ignore'] });
     const finish = (value) => {
       clearTimeout(timer);
       child.kill();
@@ -77,7 +78,8 @@ function talk(command, args, { input = [], onMessage }) {
 
 // Claude Code sets CLAUDE_CODE_EXECPATH for the commands it runs, so this also
 // works in the desktop app, where `claude` may not be on the PATH.
-const readClaude = (model) => talk(process.env.CLAUDE_CODE_EXECPATH || 'claude',
+const claude = () => process.env.CLAUDE_CODE_EXECPATH || 'claude';
+const readClaude = (model) => talk(claude(),
   ['-p', '/usage', '--output-format', 'stream-json', '--verbose', '--no-session-persistence', '--strict-mcp-config'],
   { onMessage: (m) => (m.usage_report ? parseClaude(m, model) : undefined) });
 
@@ -89,6 +91,15 @@ const readCodex = () => talk(process.env.LAMPADEON_CODEX || 'codex', ['app-serve
   ],
   onMessage: (m) => (m.id === 2 ? parseCodex(m.result) : undefined),
 });
+
+/**
+ * True when Claude Code says that nobody is signed in to its command, which has
+ * a sign-in of its own next to the desktop app's. Only that one field is used.
+ */
+export function claudeSignedOut() {
+  const { stdout } = spawnSync(claude(), ['auth', 'status'], { ...options(claude()), encoding: 'utf8', timeout: TIMEOUT });
+  try { return JSON.parse(stdout).loggedIn === false; } catch { return false; }
+}
 
 export const READERS = { claude: readClaude, codex: readCodex };
 /** Claude Code marks the commands it runs; anything else is taken for Codex. */

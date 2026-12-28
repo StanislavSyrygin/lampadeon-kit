@@ -17,7 +17,7 @@ Run `PACE config`. If `configured` is false, ask the volunteer to run `/lampadeo
 Run `PACE check`.
 - `go`: continue.
 - `wait`: give the reason and the next possible start in local time. Continue only if the volunteer says to start anyway; it is their limit.
-- `unknown`: ask for the weekly percentage and its reset time from `/usage` (Claude Code) or `/status` (Codex), and repeat with `--used` and `--resets`. If they do not want to give them, continue only on their word.
+- `unknown`: if `signed_out` is true, say that `claude auth login` in a terminal lets the plugin read the limit by itself. To go on now, ask for the weekly percentage and its reset time from `/usage` (Claude Code) or `/status` (Codex), and repeat with `--used` and `--resets`. If they do not want to give them, continue only on their word.
 
 ## 2. Look at the task
 

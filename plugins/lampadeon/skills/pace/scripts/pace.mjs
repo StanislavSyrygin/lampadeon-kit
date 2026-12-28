@@ -7,7 +7,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { STRATEGIES, WEEK, decide, round, typicalCost } from './rules.mjs';
-import { READERS, currentTool } from './usage.mjs';
+import { READERS, claudeSignedOut, currentTool } from './usage.mjs';
 
 const HOME = process.env.LAMPADEON_HOME || join(homedir(), '.lampadeon');
 const CONFIG = join(HOME, 'config.json');
@@ -125,6 +125,7 @@ async function check(options, now) {
     verdict: result.verdict,
     strategy,
     reasons: result.reasons,
+    ...(!usage && (options.tool ?? currentTool()) === 'claude' && claudeSignedOut() && { signed_out: true }),
     next_start: iso(result.next),
     weekly: result.meters.map((m) => ({
       name: m.name,
