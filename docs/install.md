@@ -18,9 +18,11 @@ In a session:
 /reload-plugins
 ```
 
-In a terminal the same is `claude plugin marketplace add …` and `claude plugin install …`; the desktop app then sees the plugin too.
+In a terminal the same is `claude plugin marketplace add …` and `claude plugin install …`; the desktop app then sees the plugin too. The line `SSH not configured, cloning via HTTPS` is not an error.
 
-**Turn on updates.** They are off by default for marketplaces like this one: run `/plugin`, open **Marketplaces**, choose `lampadeon` and enable auto-update.
+**Sign in to the command.** The `claude` command may be signed out even when the desktop app is signed in, and then the plugin cannot read your weekly limit. Check with `claude auth status` in a terminal; if it says `"loggedIn": false`, run `claude auth login`.
+
+**Turn on updates.** They are off by default for marketplaces like this one: in a Claude Code session run `/plugin`, open **Marketplaces**, choose `lampadeon` and enable auto-update.
 
 ## Codex: install by link
 
@@ -46,8 +48,8 @@ claude --plugin-dir lampadeon-kit-main/plugins/lampadeon
 
 ## First run
 
-1. In Claude Code run `/mcp`, choose `plugin:lampadeon:tracker` and sign in to the tracker.
-2. Run `/lampadeon:setup` (in Codex, ask for the Lampadeon setup skill). It checks the tools and asks how fast Lampadeon may use your weekly limit ([pacing](pacing.md)).
+1. In a Claude Code session run `/mcp`, choose `plugin:lampadeon:tracker` and sign in to the tracker.
+2. Run `/lampadeon:setup` (in Codex, ask for the Lampadeon setup skill). It checks the tools and asks how fast Lampadeon may use your weekly limit ([pacing](pacing.md)). If it cannot read your limit, it says why when it knows, and asks you for two numbers from `/usage` instead.
 
 ## The loop
 

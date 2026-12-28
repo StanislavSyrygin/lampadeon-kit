@@ -16,7 +16,7 @@ Set up Lampadeon for this volunteer. Speak the volunteer's language and keep it 
    - `active`: up to 20 points above the even pace. Up to 40% of the week. Your own work may run short before the reset.
    - `remainder`: only in the last 36 hours before the weekly reset. Up to 30% of the week.
 5. Save: `node "${CLAUDE_PLUGIN_ROOT}/skills/pace/scripts/pace.mjs" config strategy=<name>`. A different share goes in as `share=<percent>`.
-6. Try it: `node "${CLAUDE_PLUGIN_ROOT}/skills/pace/scripts/pace.mjs" check`. If the verdict is `unknown`, the plan's usage cannot be read here; explain that they will be asked for two numbers from `/usage` instead.
+6. Try it: `node "${CLAUDE_PLUGIN_ROOT}/skills/pace/scripts/pace.mjs" check`. If the answer has `signed_out`, ask the volunteer to run `claude auth login` in a terminal, then check again. If the verdict is still `unknown`, the plan's usage cannot be read here; explain that they will be asked for two numbers from `/usage` instead.
 7. Finish with one line: the `next` skill of this plugin takes a task (`/lampadeon:next` in Claude Code).
 
 Usage numbers and settings stay in `~/.lampadeon` on this computer. Never write them to the tracker, a pull request or anywhere else.

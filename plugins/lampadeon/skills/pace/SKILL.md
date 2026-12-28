@@ -8,7 +8,7 @@ Run `node "${CLAUDE_PLUGIN_ROOT}/skills/pace/scripts/pace.mjs" check` and explai
 
 - `go`: there is room. Name the reserve: how many points usage is below the line.
 - `wait`: give the reasons, and `next_start` in the volunteer's local time. That time assumes no other usage until then.
-- `unknown`: the usage could not be read. Ask for the weekly percentage and the reset date and time, which `/usage` in Claude Code and `/status` in Codex show, and optionally the 5-hour percentage. Then run the same command with `--used <percent> --resets <YYYY-MM-DDTHH:MM> --session <percent>`. Never guess these numbers.
+- `unknown`: the usage could not be read. If `signed_out` is true, the `claude` command is not signed in, even if the desktop app is: suggest running `claude auth login` in a terminal and checking again. Otherwise, or if they prefer, ask for the weekly percentage and the reset date and time, which `/usage` in Claude Code and `/status` in Codex show, and optionally the 5-hour percentage. Then run the same command with `--used <percent> --resets <YYYY-MM-DDTHH:MM> --session <percent>`. Never guess these numbers.
 
 If the volunteer wants to change the strategy or share, run `node "${CLAUDE_PLUGIN_ROOT}/skills/pace/scripts/pace.mjs" config strategy=<cautious|even|active|remainder> share=<percent|default>`.
 

@@ -75,6 +75,16 @@ test('usage is read from Claude Code', { skip: process.platform === 'win32' }, (
   assert.equal(out.weekly[0].used, 5);
 });
 
+test('a signed-out Claude Code is named as the reason', { skip: process.platform === 'win32' }, () => {
+  const answering = (loggedIn) => standIn('claude', `
+    if (process.argv[2] === 'auth') { console.log(JSON.stringify({ loggedIn: ${loggedIn} }, null, 2)); process.exitCode = 1; }
+    else console.log('{"type":"result"}');`);
+  const { out } = pace(['check'], answering(false));
+  assert.deepEqual([out.verdict, out.signed_out], ['unknown', true]);
+  assert.equal(pace(['check'], answering(true)).out.signed_out, undefined);
+  assert.equal(pace(['check', ...typed(20)], answering(false)).out.signed_out, undefined);
+});
+
 test('usage is read from Codex, which answers while its input is open', { skip: process.platform === 'win32' }, () => {
   const result = { rateLimits: { primary: null, secondary: { usedPercent: 7, windowDurationMins: 10080, resetsAt: Math.floor(Date.parse(resets) / 1000) } } };
   const codex = standIn('codex', `
