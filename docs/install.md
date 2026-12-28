@@ -18,11 +18,25 @@ In a session:
 /reload-plugins
 ```
 
-In a terminal the same is `claude plugin marketplace add …` and `claude plugin install …`; the desktop app then sees the plugin too. The line `SSH not configured, cloning via HTTPS` is not an error.
+The same in a terminal:
+
+```sh
+claude plugin marketplace add StanislavSyrygin/lampadeon-kit
+claude plugin install lampadeon@lampadeon
+```
+
+The desktop app then sees the plugin too. You can also ask a Claude Code session, in the desktop app or the terminal, to run these two commands for you; the sign-ins below stay yours. If `/lampadeon:setup` is not offered afterwards, run `/reload-plugins` or start a new session. The line `SSH not configured, cloning via HTTPS` is not an error.
 
 **Sign in to the command.** The `claude` command may be signed out even when the desktop app is signed in, and then the plugin cannot read your weekly limit. Check with `claude auth status` in a terminal; if it says `"loggedIn": false`, run `claude auth login`.
 
-**Turn on updates.** They are off by default for marketplaces like this one: in a Claude Code session run `/plugin`, open **Marketplaces**, choose `lampadeon` and enable auto-update.
+**Turn on updates.** They are off by default for marketplaces like this one: in a Claude Code session run `/plugin`, open **Marketplaces**, choose `lampadeon` and enable auto-update. To update by hand, run this in a terminal and start a new session:
+
+```sh
+claude plugin marketplace update lampadeon
+claude plugin update lampadeon@lampadeon
+```
+
+If a command from this guide is missing, your version is probably older than the guide: update.
 
 ## Codex: install by link
 
@@ -48,7 +62,7 @@ claude --plugin-dir lampadeon-kit-main/plugins/lampadeon
 
 ## First run
 
-1. In a Claude Code session run `/mcp`, choose `plugin:lampadeon:tracker` and sign in to the tracker. If you already use a connector to `tracker.lampadeon.org` from claude.ai, Claude Code may show only that one; if it is connected, skip this step.
+1. In a Claude Code session run `/mcp`, choose `plugin:lampadeon:tracker` and sign in to the tracker. A connector to `tracker.lampadeon.org` from claude.ai has its own sign-in: if `plugin:lampadeon:tracker` is in the list, sign in to it even when the connector is connected. Skip this step only if the list shows the connector alone and it is connected.
 2. Run `/lampadeon:setup` (in Codex, ask for the Lampadeon setup skill). It checks the tools and asks how fast Lampadeon may use your weekly limit ([pacing](pacing.md)). If it cannot read your limit, it says why when it knows, and asks you for two numbers from `/usage` instead.
 
 ## The loop
