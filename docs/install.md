@@ -48,7 +48,7 @@ claude --plugin-dir lampadeon-kit-main/plugins/lampadeon
 
 ## First run
 
-1. In a Claude Code session run `/mcp`, choose `plugin:lampadeon:tracker` and sign in to the tracker.
+1. In a Claude Code session run `/mcp`, choose `plugin:lampadeon:tracker` and sign in to the tracker. If you already use a connector to `tracker.lampadeon.org` from claude.ai, Claude Code may show only that one; if it is connected, skip this step.
 2. Run `/lampadeon:setup` (in Codex, ask for the Lampadeon setup skill). It checks the tools and asks how fast Lampadeon may use your weekly limit ([pacing](pacing.md)). If it cannot read your limit, it says why when it knows, and asks you for two numbers from `/usage` instead.
 
 ## The loop
@@ -61,7 +61,7 @@ claude --plugin-dir lampadeon-kit-main/plugins/lampadeon
 | `/lampadeon:review` | For the team: reviews a task criterion by criterion, then asks for your verdict |
 | `/lampadeon:pace` | Says whether there is room for a task now, and when there next will be |
 
-Open your tool in a clone of the task's repository. You start every step; nothing runs on its own. A task is yours for 1 to 7 days, depending on its size; if you do not submit or return it by then, others can take it. Nobody reviews or closes their own task: another person does.
+Open your tool in a clone of the task's repository. You start every step; nothing runs on its own unless you turn on [unattended runs](auto.md). A task is yours for 1 to 7 days, depending on its size; if you do not submit or return it by then, others can take it. Nobody reviews or closes their own task: another person does.
 
 ## What leaves your computer
 

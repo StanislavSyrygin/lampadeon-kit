@@ -16,11 +16,12 @@ const LEDGER = join(HOME, 'ledger.jsonl');
 const HELP = `Usage:
   pace.mjs config [name=value ...]   show or change the settings
   pace.mjs check [usage options]     may a Lampadeon task start now?
+  pace.mjs auto                      may an unattended run start now?
   pace.mjs start <task> [usage options]
   pace.mjs finish <task> [usage options]
   pace.mjs drop <task> [usage options]
 
-Settings: strategy=${Object.keys(STRATEGIES).join('|')}  share=1..100|default
+Settings: strategy=${Object.keys(STRATEGIES).join('|')}  share=1..100|default  auto=on|off
 
 Usage options, when the plan's usage cannot be read automatically:
   --used <percent> --resets <date and time>  the weekly limit
@@ -37,6 +38,10 @@ const SETTINGS = {
     return v;
   },
   share: (v) => (v === 'default' ? null : percent(v, 'share', 1)),
+  auto: (v) => {
+    if (!['on', 'off'].includes(v)) throw new UserError('auto is on or off');
+    return v;
+  },
 };
 
 function word(v, name) {
@@ -51,7 +56,7 @@ function percent(v, name, min = 0) {
 }
 
 function readConfig() {
-  const defaults = { strategy: 'cautious', share: null };
+  const defaults = { strategy: 'cautious', share: null, auto: 'off' };
   if (!existsSync(CONFIG)) return { ...defaults, configured: false };
   try {
     return { ...defaults, ...JSON.parse(readFileSync(CONFIG, 'utf8')), configured: true };
@@ -148,6 +153,18 @@ function openTask(task) {
   return open;
 }
 
+/** Unattended runs need the volunteer's switch, limits read by the script itself, and no task left open. */
+async function auto(options, now) {
+  if (options.used !== undefined || options.resets !== undefined || options.session !== undefined) {
+    throw new UserError('An unattended run reads the limits itself; numbers cannot be typed in');
+  }
+  if (config([]).auto !== 'on') return { allowed: false, reasons: ['Unattended runs are off.'] };
+  const open = [...new Set(readLedger().map((e) => e.task))].filter(openTask);
+  if (open.length) return { allowed: false, reasons: [`Not finished here yet: ${open.join(', ')}.`] };
+  const result = await check(options, now);
+  return { allowed: result.verdict === 'go', ...result };
+}
+
 async function start(task, options, now) {
   if (openTask(task)) throw new UserError(`${task} is already started`);
   const { used, meter, resetsAt } = fullest(await usageFrom(options, now));
@@ -182,6 +199,7 @@ async function main(argv) {
   const now = Date.now();
   if (command === 'config') return config(rest);
   if (command === 'check') return check(options, now);
+  if (command === 'auto') return auto(options, now);
   if (['start', 'finish', 'drop'].includes(command)) {
     if (rest.length !== 1) throw new UserError(`${command} takes one task key`);
     const task = word(rest[0], 'task');

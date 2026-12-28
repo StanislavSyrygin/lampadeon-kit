@@ -40,3 +40,10 @@ test('next takes one offered task, and declines only on the volunteer\'s word', 
   assert.match(text, /Never decline on your own/);
   assert.match(text, /`pool_about`/);
 });
+
+test('an unattended run asks the gate first and hands nothing in', () => {
+  const text = read(new URL('auto/SKILL.md', skillsDir));
+  assert.ok(text.indexOf('`PACE auto`') < text.indexOf('`pool_claim`'));
+  assert.match(text, /Do not push, open a pull request, or call `pool_submit` or `pool_release`/);
+  assert.match(read(new URL('auto/agents/openai.yaml', skillsDir)), /allow_implicit_invocation: false/);
+});

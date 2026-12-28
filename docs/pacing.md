@@ -34,4 +34,4 @@ A task starts when the reserve covers a typical task: the middle cost of your la
 
 `~/.lampadeon/config.json` holds your settings and `~/.lampadeon/ledger.jsonl` the measurements. They stay on your computer: Lampadeon never sees your plan or your usage. Delete the folder to forget everything.
 
-The rules only advise. A task you start by hand can start against the advice.
+For a task you start by hand the rules only advise: you can start against them. An [unattended run](auto.md) obeys them, and never starts on `wait` or `unknown`.
