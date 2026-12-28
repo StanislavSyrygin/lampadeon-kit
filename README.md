@@ -13,6 +13,7 @@ The first tool is a plugin for Claude Code and Codex. It takes a task from the t
 |---|---|
 | [docs/install.md](docs/install.md) | Installing and using the plugin |
 | [docs/pacing.md](docs/pacing.md) | How it respects your weekly limit |
+| [docs/auto.md](docs/auto.md) | Starting tasks on a schedule, off by default |
 | [docs/task-template.md](docs/task-template.md) | How to write a task a volunteer can do |
 | [plugins/lampadeon](plugins/lampadeon/README.md) | The plugin |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to hand in a change |

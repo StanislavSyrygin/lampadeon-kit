@@ -47,15 +47,25 @@ export function parseCodex(result) {
   return weekly.length ? { weekly, session } : null;
 }
 
-// On Windows an npm-installed command is a .cmd file, which only a shell starts. The arguments are fixed.
-const options = (command) => ({ cwd: tmpdir(), shell: process.platform === 'win32' && !/\.exe$/i.test(command), windowsHide: true });
+// On Windows an npm-installed command is a .cmd file, which only a shell starts.
+// The shell gets one line; the arguments are fixed and need no quotes.
+const how = (command, args) => {
+  const options = { cwd: tmpdir(), windowsHide: true };
+  return process.platform === 'win32' && !/\.exe$/i.test(command)
+    ? [`"${command}" ${args.join(' ')}`, [], { ...options, shell: true }]
+    : [command, args, options];
+};
 
 /** Runs a command, gives each JSON line it prints to `onMessage`, and stops when that answers something. */
 function talk(command, args, { input = [], onMessage }) {
   return new Promise((resolve) => {
-    const child = spawn(command, args, { ...options(command), stdio: ['pipe', 'pipe', 'ignore'] });
+    const [file, rest, options] = how(command, args);
+    const child = spawn(file, rest, { ...options, stdio: ['pipe', 'pipe', 'ignore'] });
     const finish = (value) => {
       clearTimeout(timer);
+      // Under a Windows shell the kill reaches only the shell; closed pipes end the tool and let this script exit.
+      child.stdin.destroy();
+      child.stdout.destroy();
       child.kill();
       resolve(value);
     };
@@ -97,7 +107,8 @@ const readCodex = () => talk(process.env.LAMPADEON_CODEX || 'codex', ['app-serve
  * a sign-in of its own next to the desktop app's. Only that one field is used.
  */
 export function claudeSignedOut() {
-  const { stdout } = spawnSync(claude(), ['auth', 'status'], { ...options(claude()), encoding: 'utf8', timeout: TIMEOUT });
+  const [file, args, options] = how(claude(), ['auth', 'status']);
+  const { stdout } = spawnSync(file, args, { ...options, encoding: 'utf8', timeout: TIMEOUT });
   try { return JSON.parse(stdout).loggedIn === false; } catch { return false; }
 }
 

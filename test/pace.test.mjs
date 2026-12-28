@@ -12,7 +12,7 @@ const DAY = 24 * 3600_000;
 const resets = new Date(Date.now() + 3.5 * DAY).toISOString();
 let home;
 
-beforeEach(() => { home = mkdtempSync(join(tmpdir(), 'lampadeon-')); });
+beforeEach(() => { home = mkdtempSync(join(tmpdir(), 'lampadeon kit-')); });
 afterEach(() => rmSync(home, { recursive: true, force: true }));
 
 function pace(args, claude = join(home, 'missing'), env = {}) {
@@ -62,20 +62,25 @@ test('a task that spans a reset has no measured cost', () => {
 });
 
 function standIn(name, script) {
+  if (process.platform === 'win32') {
+    writeFileSync(join(home, `${name}.cjs`), script);
+    writeFileSync(join(home, `${name}.cmd`), `@node "%~dp0${name}.cjs" %*\r\n`);
+    return join(home, `${name}.cmd`);
+  }
   const file = join(home, name);
   writeFileSync(file, `#!/usr/bin/env node\n${script}`);
   chmodSync(file, 0o755);
   return file;
 }
 
-test('usage is read from Claude Code', { skip: process.platform === 'win32' }, () => {
+test('usage is read from Claude Code', () => {
   const message = { type: 'assistant', usage_report: { rate_limits: { limits: [{ kind: 'weekly_all', percent: 5, resets_at: resets }] } } };
   const { out } = pace(['check'], standIn('claude', `console.log('${JSON.stringify(message)}')`));
   assert.equal(out.verdict, 'go');
   assert.equal(out.weekly[0].used, 5);
 });
 
-test('a signed-out Claude Code is named as the reason', { skip: process.platform === 'win32' }, () => {
+test('a signed-out Claude Code is named as the reason', () => {
   const answering = (loggedIn) => standIn('claude', `
     if (process.argv[2] === 'auth') { console.log(JSON.stringify({ loggedIn: ${loggedIn} }, null, 2)); process.exitCode = 1; }
     else console.log('{"type":"result"}');`);
@@ -85,7 +90,7 @@ test('a signed-out Claude Code is named as the reason', { skip: process.platform
   assert.equal(pace(['check', ...typed(20)], answering(false)).out.signed_out, undefined);
 });
 
-test('usage is read from Codex, which answers while its input is open', { skip: process.platform === 'win32' }, () => {
+test('usage is read from Codex, which answers while its input is open', () => {
   const result = { rateLimits: { primary: null, secondary: { usedPercent: 7, windowDurationMins: 10080, resetsAt: Math.floor(Date.parse(resets) / 1000) } } };
   const codex = standIn('codex', `
     process.stdin.on('end', () => process.exit());
@@ -94,4 +99,19 @@ test('usage is read from Codex, which answers while its input is open', { skip: 
     });`);
   const { out } = pace(['check'], undefined, { CLAUDECODE: '', LAMPADEON_CODEX: codex });
   assert.equal(out.weekly[0].used, 7);
+});
+
+test('an unattended run needs the switch, limits read by itself, room, and no open task', () => {
+  const reading = (percent) => standIn('claude', `console.log('${JSON.stringify({ usage_report: { rate_limits: { limits: [{ kind: 'weekly_all', percent, resets_at: resets }] } } })}')`);
+  assert.equal(pace(['auto'], reading(5)).out.allowed, false);
+  assert.equal(pace(['config', 'auto=maybe']).status, 2);
+  pace(['config', 'auto=on']);
+  assert.equal(pace(['auto'], reading(5)).out.allowed, true);
+  assert.equal(pace(['auto'], reading(80)).out.allowed, false);
+  assert.equal(pace(['auto']).out.allowed, false);
+  assert.equal(pace(['auto', ...typed(5)], reading(5)).status, 2);
+  pace(['start', 't1'], reading(5));
+  assert.match(pace(['auto'], reading(5)).out.reasons[0], /t1/);
+  pace(['finish', 't1'], reading(6));
+  assert.equal(pace(['auto'], reading(6)).out.allowed, true);
 });

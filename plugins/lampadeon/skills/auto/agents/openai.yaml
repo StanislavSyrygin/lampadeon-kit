@@ -1,0 +1,3 @@
+# Codex: only a run that names this skill starts it.
+policy:
+  allow_implicit_invocation: false
