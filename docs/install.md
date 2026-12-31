@@ -6,6 +6,8 @@ covers: .claude-plugin/**, plugins/lampadeon/.claude-plugin/**, plugins/lampadeo
 
 # Install and use the plugin
 
+The short way is to let Claude do it: [connect.md](connect.md). This page is the same by hand, and for Codex.
+
 You need Claude Code (the terminal or the **Code** tab of the desktop app) or Codex, [Node.js](https://nodejs.org) 20 or newer, Git, and [GitHub CLI](https://cli.github.com) signed in to your GitHub account. Tracker access is by invitation for now.
 
 ## Claude Code: install by link
@@ -63,19 +65,23 @@ claude --plugin-dir lampadeon-kit-main/plugins/lampadeon
 ## First run
 
 1. In a Claude Code session run `/mcp`, choose `plugin:lampadeon:tracker` and sign in to the tracker. A connector to `tracker.lampadeon.org` from claude.ai has its own sign-in: if `plugin:lampadeon:tracker` is in the list, sign in to it even when the connector is connected. Skip this step only if the list shows the connector alone and it is connected.
-2. Run `/lampadeon:setup` (in Codex, ask for the Lampadeon setup skill). It checks the tools and asks how fast Lampadeon may use your weekly limit ([pacing](pacing.md)). If it cannot read your limit, it says why when it knows, and asks you for two numbers from `/usage` instead.
+2. Run `/lampadeon:setup` (in Codex, ask for the Lampadeon setup skill). It checks the tools and asks once about the pace ([pacing](pacing.md)), handing in without asking, and runs on a schedule. If it cannot read your limit, it says why when it knows; tasks you start yourself still work.
 
 ## The loop
 
 | Command | What it does |
 |---|---|
-| `/lampadeon:next` | Checks the pace, shows one free task that fits your level, and starts it after your yes. Say no and you get another; ask whom it helps and you are told. `/lampadeon:next t12` takes that task |
-| `/lampadeon:submit` | Checks the result, shows you the changes, and after your yes opens a pull request and moves the task to review |
+| `/lampadeon:next` | Checks the pace, takes a free task that fits your level, does it, checks it and hands it in. Say that you do not want the task and you get another; ask whom it helps and you are told. `/lampadeon:next t12` takes that task |
+| `/lampadeon:submit` | Hands in work that is ready: checks it, opens a pull request and moves the task to review |
 | `/lampadeon:submit drop` | Returns the task with a note on what was done |
 | `/lampadeon:review` | For the team: reviews a task criterion by criterion, then asks for your verdict |
 | `/lampadeon:pace` | Says whether there is room for a task now, and when there next will be |
 
-Open your tool in a clone of the task's repository. You start every step; nothing runs on its own unless you turn on [unattended runs](auto.md). A task is yours for 1 to 7 days, depending on its size; if you do not submit or return it by then, others can take it. Nobody reviews or closes their own task: another person does.
+Plain words do the same: "Do a Lampadeon task", "Hand in the Lampadeon task". Work in a folder you keep for Lampadeon, or in a clone of the task's repository; in an empty folder Claude makes the clone itself.
+
+Claude asks you only about sign-ins, keys, access and payments, and about anything outside the task's repository. During setup you choose whether it hands work in without asking or shows it to you first. To avoid confirming each step, use the permission mode **Auto**: Claude Code then checks the steps itself and stops the dangerous ones.
+
+Nothing starts on its own unless you turn on [unattended runs](auto.md). A task is yours for 1 to 7 days, depending on its size; if you do not submit or return it by then, others can take it. Nobody reviews or closes their own task: another person does.
 
 ## What leaves your computer
 

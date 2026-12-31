@@ -21,7 +21,8 @@ const HELP = `Usage:
   pace.mjs finish <task> [usage options]
   pace.mjs drop <task> [usage options]
 
-Settings: strategy=${Object.keys(STRATEGIES).join('|')}  share=1..100|default  auto=on|off
+Settings: strategy=${Object.keys(STRATEGIES).join('|')}  share=1..100|default
+          handin=auto|ask  auto=on|off
 
 Usage options, when the plan's usage cannot be read automatically:
   --used <percent> --resets <date and time>  the weekly limit
@@ -38,6 +39,10 @@ const SETTINGS = {
     return v;
   },
   share: (v) => (v === 'default' ? null : percent(v, 'share', 1)),
+  handin: (v) => {
+    if (!['auto', 'ask'].includes(v)) throw new UserError('handin is auto or ask');
+    return v;
+  },
   auto: (v) => {
     if (!['on', 'off'].includes(v)) throw new UserError('auto is on or off');
     return v;
@@ -56,7 +61,7 @@ function percent(v, name, min = 0) {
 }
 
 function readConfig() {
-  const defaults = { strategy: 'cautious', share: null, auto: 'off' };
+  const defaults = { strategy: 'cautious', share: null, handin: null, auto: 'off' };
   if (!existsSync(CONFIG)) return { ...defaults, configured: false };
   try {
     return { ...defaults, ...JSON.parse(readFileSync(CONFIG, 'utf8')), configured: true };
@@ -153,20 +158,20 @@ function openTask(task) {
   return open;
 }
 
-/** Unattended runs need the volunteer's switch, limits read by the script itself, and no task left open. */
+/** Unattended runs need the volunteer's switch, and limits read by the script itself. */
 async function auto(options, now) {
   if (options.used !== undefined || options.resets !== undefined || options.session !== undefined) {
     throw new UserError('An unattended run reads the limits itself; numbers cannot be typed in');
   }
-  if (config([]).auto !== 'on') return { allowed: false, reasons: ['Unattended runs are off.'] };
-  const open = [...new Set(readLedger().map((e) => e.task))].filter(openTask);
-  if (open.length) return { allowed: false, reasons: [`Not finished here yet: ${open.join(', ')}.`] };
+  const { auto: on, handin } = config([]);
+  if (on !== 'on') return { allowed: false, reasons: ['Unattended runs are off.'] };
   const result = await check(options, now);
-  return { allowed: result.verdict === 'go', ...result };
+  return { allowed: result.verdict === 'go', handin: handin ?? 'ask', ...result };
 }
 
+// A second start replaces the first: the task went back to the pool when its
+// time ran out, and the days in between are not its cost.
 async function start(task, options, now) {
-  if (openTask(task)) throw new UserError(`${task} is already started`);
   const { used, meter, resetsAt } = fullest(await usageFrom(options, now));
   const entry = { event: 'start', task, at: iso(now), used, meter, resets_at: iso(resetsAt) };
   record(entry);

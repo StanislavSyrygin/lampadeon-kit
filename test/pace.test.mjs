@@ -47,7 +47,6 @@ test('without the AI tool the verdict is unknown', () => {
 test('a finished task is measured and counts towards the share', () => {
   assert.equal(pace(['check', ...typed(20)]).out.verdict, 'go');
   pace(['start', 't1', ...typed(20)]);
-  assert.equal(pace(['start', 't1', ...typed(20)]).status, 2);
   assert.equal(pace(['finish', 't1', ...typed(28)]).out.cost, 8);
   const { out } = pace(['check', ...typed(28)]);
   assert.deepEqual(out.lampadeon, { used: 8, share: 10, typical_task: 8 });
@@ -101,7 +100,7 @@ test('usage is read from Codex, which answers while its input is open', () => {
   assert.equal(out.weekly[0].used, 7);
 });
 
-test('an unattended run needs the switch, limits read by itself, room, and no open task', () => {
+test('an unattended run needs the switch, limits read by itself, and room', () => {
   const reading = (percent) => standIn('claude', `console.log('${JSON.stringify({ usage_report: { rate_limits: { limits: [{ kind: 'weekly_all', percent, resets_at: resets }] } } })}')`);
   assert.equal(pace(['auto'], reading(5)).out.allowed, false);
   assert.equal(pace(['config', 'auto=maybe']).status, 2);
@@ -110,8 +109,19 @@ test('an unattended run needs the switch, limits read by itself, room, and no op
   assert.equal(pace(['auto'], reading(80)).out.allowed, false);
   assert.equal(pace(['auto']).out.allowed, false);
   assert.equal(pace(['auto', ...typed(5)], reading(5)).status, 2);
-  pace(['start', 't1'], reading(5));
-  assert.match(pace(['auto'], reading(5)).out.reasons[0], /t1/);
-  pace(['finish', 't1'], reading(6));
-  assert.equal(pace(['auto'], reading(6)).out.allowed, true);
+});
+
+test('work is handed in without asking only after the volunteer chose it', () => {
+  const claude = standIn('claude', `console.log('${JSON.stringify({ usage_report: { rate_limits: { limits: [{ kind: 'weekly_all', percent: 5, resets_at: resets }] } } })}')`);
+  assert.equal(pace(['config', 'auto=on']).out.handin, null);
+  assert.equal(pace(['auto'], claude).out.handin, 'ask');
+  assert.equal(pace(['config', 'handin=always']).status, 2);
+  pace(['config', 'handin=auto']);
+  assert.equal(pace(['auto'], claude).out.handin, 'auto');
+});
+
+test('a task taken again is measured from the last start', () => {
+  pace(['start', 't1', ...typed(10)]);
+  pace(['start', 't1', ...typed(30)]);
+  assert.equal(pace(['finish', 't1', ...typed(34)]).out.cost, 4);
 });

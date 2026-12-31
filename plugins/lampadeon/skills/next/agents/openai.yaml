@@ -1,3 +1,0 @@
-# Codex: like disable-model-invocation in SKILL.md, only the volunteer starts this skill.
-policy:
-  allow_implicit_invocation: false
