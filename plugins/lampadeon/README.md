@@ -7,7 +7,8 @@ Write "Do a Lampadeon task", or use the commands:
 - `/lampadeon:setup` checks the tools and saves your settings.
 - `/lampadeon:next` takes a task from the tracker, does it and hands it in.
 - `/lampadeon:submit` hands in what is ready, or returns the task.
-- `/lampadeon:review` helps you review someone else's task.
+- `/lampadeon:review` checks someone else's work against its task and gives the verdict.
+- `/lampadeon:report` tells us that something in Lampadeon itself is broken.
 - `/lampadeon:pace` tells whether your plan's weekly limit leaves room for a task.
 - `lampadeon:auto` is for a schedule you make yourself: it does a small task while you are away. Off by default.
 

@@ -1,7 +1,7 @@
 ---
 status: active
 audience: volunteers
-covers: .claude-plugin/**, plugins/lampadeon/.claude-plugin/**, plugins/lampadeon/.mcp.json, plugins/lampadeon/skills/setup/**, plugins/lampadeon/skills/next/**, plugins/lampadeon/skills/submit/**, plugins/lampadeon/skills/review/**
+covers: .claude-plugin/**, plugins/lampadeon/.claude-plugin/**, plugins/lampadeon/.mcp.json, plugins/lampadeon/skills/setup/**, plugins/lampadeon/skills/next/**, plugins/lampadeon/skills/submit/**, plugins/lampadeon/skills/review/**, plugins/lampadeon/skills/report/**
 ---
 
 # Install and use the plugin
@@ -74,15 +74,16 @@ claude --plugin-dir lampadeon-kit-main/plugins/lampadeon
 | `/lampadeon:next` | Checks the pace, takes a free task that fits your level, does it, checks it and hands it in. Say that you do not want the task and you get another; ask whom it helps and you are told. `/lampadeon:next t12` takes that task |
 | `/lampadeon:submit` | Hands in work that is ready: checks it, opens a pull request and moves the task to review |
 | `/lampadeon:submit drop` | Returns the task with a note on what was done |
-| `/lampadeon:review` | For the team: reviews a task criterion by criterion, then asks for your verdict |
+| `/lampadeon:review` | Takes a review of someone else's work, compares it with its task point by point and sends the verdict. From level L2; `/lampadeon:next` may offer you one too |
+| `/lampadeon:report` | Reports that the plugin, the tracker or the site is broken. You see the text before it is sent |
 | `/lampadeon:pace` | Says whether there is room for a task now, and when there next will be |
 
 Plain words do the same: "Do a Lampadeon task", "Hand in the Lampadeon task". Work in a folder you keep for Lampadeon, or in a clone of the task's repository; in an empty folder Claude makes the clone itself.
 
 Claude asks you only about sign-ins, keys, access and payments, and about anything outside the task's repository. During setup you choose whether it hands work in without asking or shows it to you first. To avoid confirming each step, use the permission mode **Auto**: Claude Code then checks the steps itself and stops the dangerous ones.
 
-Nothing starts on its own unless you turn on [unattended runs](auto.md). A task is yours for 1 to 7 days, depending on its size; if you do not submit or return it by then, others can take it. Nobody reviews or closes their own task: another person does.
+Nothing starts on its own unless you turn on [unattended runs](auto.md). A task is yours for 1 to 7 days, depending on its size; if you do not submit or return it by then, others can take it. Nobody reviews their own task: it becomes a review for another volunteer, and the team merges what was accepted.
 
 ## What leaves your computer
 
-The tracker gets the task's status, your comments and the pull request's link. GitHub gets your branch and pull request. Both also get what the task took: the AI tool, the model, the reasoning level, the number of tokens and the active minutes ([how they are counted](pacing.md#what-a-task-took)). Your plan, usage percentages, limits, settings and AI credentials go nowhere.
+The tracker gets the task's status, your comments, verdicts and reports, and the pull request's link. GitHub gets your branch and pull request. Both also get what the task took: the AI tool, the model, the reasoning level, the number of tokens and the active minutes ([how they are counted](pacing.md#what-a-task-took)). Your plan, usage percentages, limits, settings and AI credentials go nowhere.

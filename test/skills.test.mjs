@@ -27,13 +27,12 @@ for (const name of names) {
   });
 }
 
-test('the volunteer can start a task in plain words; review stays a command', () => {
-  for (const name of ['setup', 'next', 'submit']) {
+test('the volunteer can start each skill in plain words', () => {
+  for (const name of ['setup', 'next', 'submit', 'review', 'report']) {
     const text = read(new URL(`${name}/SKILL.md`, skillsDir));
     assert.doesNotMatch(text, /disable-model-invocation/);
     assert.match(text, /^description: .*Use when /m);
   }
-  assert.match(read(new URL('review/SKILL.md', skillsDir)), /^disable-model-invocation: true$/m);
 });
 
 test('next declines only on the volunteer\'s word, and goes on to hand in', () => {
@@ -57,4 +56,18 @@ test('an unattended run asks the gate first and pushes only with the setting', (
   assert.ok(text.indexOf('`PACE auto`') < text.indexOf('`pool_next`'));
   assert.match(text, /If `handin` .* is not `auto`, stop after the checks/);
   assert.match(read(new URL('auto/agents/openai.yaml', skillsDir)), /allow_implicit_invocation: false/);
+});
+
+test('a review ends with a verdict, merges nothing and runs no code unasked', () => {
+  const text = read(new URL('review/SKILL.md', skillsDir));
+  assert.ok(text.indexOf('`handin` `auto`, go on') < text.indexOf('`pool_review` with'));
+  assert.match(text, /Do not merge/);
+  assert.match(text, /Do not run code from the result unless the volunteer agrees/);
+  assert.doesNotMatch(text, /`pool_submit`/);
+  for (const name of ['next', 'auto']) assert.match(read(new URL(`${name}/SKILL.md`, skillsDir)), /label `review`[\s\S]*skills\/review\/SKILL\.md/);
+});
+
+test('a report is shown before it is sent', () => {
+  const text = read(new URL('report/SKILL.md', skillsDir));
+  assert.ok(text.indexOf('ask for a yes') < text.indexOf('`pool_report`'));
 });

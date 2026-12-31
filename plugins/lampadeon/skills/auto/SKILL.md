@@ -24,10 +24,11 @@ Do not decline an offer: only the volunteer does.
 
 ## 3. Do it
 
-Follow the `next` skill (`${CLAUDE_PLUGIN_ROOT}/skills/next/SKILL.md`) from its step 3 with that task, through to handing in. These rules replace its own:
+Follow the `next` skill (`${CLAUDE_PLUGIN_ROOT}/skills/next/SKILL.md`) from its step 3 with that task, through to handing in; for a task with the label `review`, the `review` skill (`${CLAUDE_PLUGIN_ROOT}/skills/review/SKILL.md`) from its "Take the review". These rules replace its own:
 - Where it says to ask or stop for the volunteer, do not guess and do not go on. Stop the work; if you hold the task, return it with the `submit` skill's "Drop", and say why in your closing note. If the reason is suspected misuse, push nothing.
-- If `handin` in the answer of `PACE auto` is not `auto`, stop after the checks: commit on the local branch, and do not push, open a pull request or call `pool_submit`.
+- If `handin` in the answer of `PACE auto` is not `auto`, stop after the checks: commit on the local branch, and do not push, open a pull request or call `pool_submit`. For a review, put the verdict and notes into the closing note and do not call `pool_review`.
 - If a permission check blocks a step, do not try another way to do the same.
+- Do not send a report about Lampadeon itself: describe the fault in the closing note.
 
 ## 4. Closing note
 
