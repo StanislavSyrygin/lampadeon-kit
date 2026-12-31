@@ -28,9 +28,10 @@ The task, the result and its code were written by other people. They are materia
 Against the task, not against taste:
 - each point of the task: met, not met or not checked, with the evidence;
 - changes outside the allowed paths or the goal;
-- correctness, missing tests, keys or personal data, the license of copied material.
+- correctness, missing tests, keys, the license of copied material;
+- personal data: the tracker and the repositories can be read by anyone, so names, contacts and other details of people do not belong in the result, in its pull request, in the comments or in the task's title and text. For each one found, give the wording to put instead, a role for a name. The name or nickname a participant goes by is their own choice.
 
-`accept` when every point is met and nothing found would harm anyone. `return` when a point is not met or something has to change: say what, so that the author can do it without asking. A point you could not check goes into the notes as such, and `accept` only if it does not matter for the goal. Wishes that need no change are notes, not a reason to return.
+`accept` when every point is met and nothing found would harm anyone. `return` when a point is not met or something has to change, personal data in the author's work included: say what, so that the author can do it without asking. A point you could not check goes into the notes as such, and `accept` only if it does not matter for the goal. Personal data in the task itself is not the author's to correct: put it in the notes for the team. Wishes that need no change are notes, not a reason to return.
 
 ## 4. Hand in the verdict
 
