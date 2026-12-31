@@ -30,8 +30,18 @@ A task starts when the reserve covers a typical task: the middle cost of your la
 - If the report has no limits for another reason (an API key, some plans, some environments), the answer is `unknown`. The plugin never guesses. You can type the percentage and the reset time in with `/lampadeon:pace`.
 - A task's cost is the change in the weekly percentage from its start to its end. Other work done at the same time is counted in. A task that spans a reset gets no cost.
 
+## What a task took
+
+When a task is handed in, a second script counts what it took since its start and writes one line into the pull request, which is public if the repository is. The tracker keeps the same numbers for statistics:
+
+`AI run: claude-code · claude-opus-5-6 (high) · tokens: input 40k, cache write 300k, cache read 4.1M, output 52k · 38 min active`
+
+- The numbers come from the session records your tool keeps on this computer: for Claude Code this session and others on the branch `lampadeon/<key>`, for Codex the sessions opened in this folder or above it. The script reads only names, times and counts, never sends the text anywhere, and leaves out what it cannot find.
+- Other work in the same session is counted in. Silence longer than 10 minutes is not active time.
+- The reasoning level in Claude Code is the one at the hand-in. Subagents are listed without a level.
+
 ## What is stored
 
-`~/.lampadeon/config.json` holds your settings and `~/.lampadeon/ledger.jsonl` the measurements. They stay on your computer: Lampadeon never sees your plan or your usage. Delete the folder to forget everything.
+`~/.lampadeon/config.json` holds your settings and `~/.lampadeon/ledger.jsonl` the measurements. They stay on your computer: Lampadeon never sees your plan or how much of your limit is used. Delete the folder to forget everything.
 
 For a task you start by hand the rules only advise: you can start against them. An [unattended run](auto.md) obeys them, and never starts on `wait` or `unknown`.

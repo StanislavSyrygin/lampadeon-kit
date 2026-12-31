@@ -85,4 +85,4 @@ Nothing starts on its own unless you turn on [unattended runs](auto.md). A task 
 
 ## What leaves your computer
 
-The tracker gets the task's status, your comments and the pull request's link. GitHub gets your branch and pull request. Your plan, limits, settings and AI credentials go nowhere.
+The tracker gets the task's status, your comments and the pull request's link. GitHub gets your branch and pull request. Both also get what the task took: the AI tool, the model, the reasoning level, the number of tokens and the active minutes ([how they are counted](pacing.md#what-a-task-took)). Your plan, usage percentages, limits, settings and AI credentials go nowhere.

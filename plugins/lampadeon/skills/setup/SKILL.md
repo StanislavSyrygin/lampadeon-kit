@@ -21,7 +21,7 @@ If they only want to change one setting, change it and stop.
 Show the current settings (`PACE config`) and put everything into one message. Offer the defaults, so that one "yes" is enough:
 
 1. **Pace: `cautious`.** Lampadeon takes up to 10% of the week, and only when usage is at least 10 points below an even pace. The others: `even` (up to 20%, up to the even pace), `active` (up to 40%, up to 20 points above it; their own work may run short), `remainder` (up to 30%, only in the last 36 hours before the reset).
-2. **Handing in: without asking.** Claude checks the work, opens a pull request from their GitHub account and reports to the tracker. The pull request is public if the repository is, its commits are signed off in their name, and they answer for the change as its author. Another person always reviews it before it is merged. Or: they see the result and say yes first.
+2. **Handing in: without asking.** Claude checks the work, opens a pull request from their GitHub account and reports to the tracker. The pull request is public if the repository is, its commits are signed off in their name, and they answer for the change as its author. The pull request and the tracker name the model, the reasoning level, the tokens and the time the task took. Another person always reviews it before it is merged. Or: they see the result and say yes first.
 3. **Runs on a schedule: off.** If they want them, say all of this first: the terms of their AI provider decide whether their plan allows unattended runs; they confirm that it does, and the risk of a limited or blocked account is theirs; a run uses their limit while they are away.
 
 No answer to a point is not a yes to it. Handing in without asking and runs on a schedule need a clear yes.

@@ -10,7 +10,7 @@ Every pull request runs `PR checks` (the rules below) and `CI` (the tests on Lin
 
 | Check | Fails | Warns |
 |---|---|---|
-| `pr-body` | More than 800 characters (attribution, footer and `Architecture checkpoint:` not counted); not in English; code changed without `Test strategy:` | No `Architecture checkpoint:` |
+| `pr-body` | More than 800 characters (attribution, footer, `AI run:` and `Architecture checkpoint:` not counted); not in English; code changed without `Test strategy:` | No `Architecture checkpoint:` |
 | `pr-size` | More than 1000 added lines, tests not counted | More than 500 |
 | `size` | A source file over 40 KB; a document over 20 KB | A source file over 20 KB; a document over 10 KB |
 | `tests` | A source file changed and no test did, unless the description says `Test strategy: none — <why>` | — |
