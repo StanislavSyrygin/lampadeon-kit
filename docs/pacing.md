@@ -27,7 +27,7 @@ A task starts when the reserve covers a typical task: the middle cost of your la
 
 - The script asks the tool you use: Claude Code for its `/usage` report, Codex for its rate limits. No model runs and nothing is spent. Claude Code's report format is experimental and may change.
 - If the `claude` command is signed out, the report has no limits, and the plugin says so: run `claude auth login`.
-- If the report has no limits for another reason (an API key, some plans, some environments), the plugin asks you for the percentage and the reset time. It never guesses: without data the answer is `unknown`, not `go`.
+- If the report has no limits for another reason (an API key, some plans, some environments), the answer is `unknown`. The plugin never guesses. You can type the percentage and the reset time in with `/lampadeon:pace`.
 - A task's cost is the change in the weekly percentage from its start to its end. Other work done at the same time is counted in. A task that spans a reset gets no cost.
 
 ## What is stored

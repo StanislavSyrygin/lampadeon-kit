@@ -27,23 +27,32 @@ for (const name of names) {
   });
 }
 
-test('skills that write to the tracker or GitHub start only by hand', () => {
-  for (const name of ['setup', 'next', 'submit', 'review']) {
-    assert.match(read(new URL(`${name}/SKILL.md`, skillsDir)), /^disable-model-invocation: true$/m);
-    assert.match(read(new URL(`${name}/agents/openai.yaml`, skillsDir)), /allow_implicit_invocation: false/);
+test('the volunteer can start a task in plain words; review stays a command', () => {
+  for (const name of ['setup', 'next', 'submit']) {
+    const text = read(new URL(`${name}/SKILL.md`, skillsDir));
+    assert.doesNotMatch(text, /disable-model-invocation/);
+    assert.match(text, /^description: .*Use when /m);
   }
+  assert.match(read(new URL('review/SKILL.md', skillsDir)), /^disable-model-invocation: true$/m);
 });
 
-test('next takes one offered task, and declines only on the volunteer\'s word', () => {
+test('next declines only on the volunteer\'s word, and goes on to hand in', () => {
   const text = read(new URL('next/SKILL.md', skillsDir));
   assert.match(text, /`pool_next` with `decline`/);
   assert.match(text, /Never decline on your own/);
   assert.match(text, /`pool_about`/);
+  assert.match(text, /skills\/submit\/SKILL\.md/);
 });
 
-test('an unattended run asks the gate first and hands nothing in', () => {
+test('handing in without asking depends on the setting', () => {
+  const submit = read(new URL('submit/SKILL.md', skillsDir));
+  assert.ok(submit.indexOf('`handin` `auto`, go on') < submit.indexOf('`gh pr create'));
+  assert.match(submit, /Do not merge/);
+});
+
+test('an unattended run asks the gate first and pushes only with the setting', () => {
   const text = read(new URL('auto/SKILL.md', skillsDir));
-  assert.ok(text.indexOf('`PACE auto`') < text.indexOf('`pool_claim`'));
-  assert.match(text, /Do not push, open a pull request, or call `pool_submit` or `pool_release`/);
+  assert.ok(text.indexOf('`PACE auto`') < text.indexOf('`pool_next`'));
+  assert.match(text, /If `handin` .* is not `auto`, stop after the checks/);
   assert.match(read(new URL('auto/agents/openai.yaml', skillsDir)), /allow_implicit_invocation: false/);
 });
