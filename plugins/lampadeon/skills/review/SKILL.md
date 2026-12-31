@@ -34,7 +34,7 @@ Against the task, not against taste:
 
 ## 4. Hand in the verdict
 
-1. Run `PACE config`. With `handin` `auto`, go on. Otherwise show the volunteer the findings, the most serious first, with your recommendation, and wait for their verdict.
+1. Run `PACE attention <key>`. On `trust`, go on. Otherwise show the volunteer the findings, the most serious first, with your recommendation. Then run `PACE show <key>`, ask for their verdict, and end your turn: the verdict is theirs. In Claude Code the plugin itself refuses to send it before their answer; elsewhere it is on you.
 2. Run `node "${CLAUDE_PLUGIN_ROOT}/skills/pace/scripts/stats.mjs" <key>`. If it fails or `run` is null, leave `run` out below.
 3. `pool_review` with the key of the review, `verdict`, `notes` (the points one per line, then the findings) and `run`. The author reads the notes: be exact and kind. Do not merge, close or approve the pull request, and do not comment on it unless the volunteer asks.
 4. `PACE finish <key>`. If it answers that the task was not started here, go on.

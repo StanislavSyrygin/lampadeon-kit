@@ -19,7 +19,7 @@ A run also uses your limit while you are away. The room is checked at the start 
 1. Checks the [pace](pacing.md). It goes on only if your limit was read automatically and leaves room.
 2. Takes one task of the lowest risk (R0) and small size (C1 or C2), or goes on with yours if it is such a task.
 3. Does it in a clone of the task's repository, on the branch `lampadeon/<key>`, and checks it.
-4. If you chose handing in without asking, opens the pull request and reports to the tracker. Otherwise the work waits on the local branch for you to look at; the task's time, 1 to 3 days, runs meanwhile.
+4. On the [attention level](attention.md) `trust`, opens the pull request and reports to the tracker. On `result` the work waits on the local branch for you to look at; the task's time, 1 to 3 days, runs meanwhile. On `decide` a run does not start, because nobody is there to agree to a plan.
 
 It asks nothing. Where it would need your access, a decision or something outside the repository, it returns the task with a note. The task may be a review of someone else's work of the same size. Another person reviews every pull request before it is merged.
 

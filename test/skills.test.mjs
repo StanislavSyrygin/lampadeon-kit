@@ -43,9 +43,9 @@ test('next declines only on the volunteer\'s word, and goes on to hand in', () =
   assert.match(text, /skills\/submit\/SKILL\.md/);
 });
 
-test('handing in without asking depends on the setting', () => {
+test('handing in without asking depends on the attention level', () => {
   const submit = read(new URL('submit/SKILL.md', skillsDir));
-  assert.ok(submit.indexOf('`handin` `auto`, go on') < submit.indexOf('`gh pr create'));
+  assert.ok(submit.indexOf('On `trust`, go on') > 0 && submit.indexOf('`PACE show <key>`') < submit.indexOf('`gh pr create --title'));
   assert.match(submit, /Do not merge/);
   assert.ok(submit.indexOf('stats.mjs" <key>`') < submit.indexOf('`gh pr create'));
   assert.match(submit, /this never holds up a hand-in/);
@@ -54,13 +54,13 @@ test('handing in without asking depends on the setting', () => {
 test('an unattended run asks the gate first and pushes only with the setting', () => {
   const text = read(new URL('auto/SKILL.md', skillsDir));
   assert.ok(text.indexOf('`PACE auto`') < text.indexOf('`pool_next`'));
-  assert.match(text, /If `handin` .* is not `auto`, stop after the checks/);
+  assert.match(text, /If `PACE attention <key>` does not answer `trust`, stop after the checks/);
   assert.match(read(new URL('auto/agents/openai.yaml', skillsDir)), /allow_implicit_invocation: false/);
 });
 
 test('a review ends with a verdict, merges nothing and runs no code unasked', () => {
   const text = read(new URL('review/SKILL.md', skillsDir));
-  assert.ok(text.indexOf('`handin` `auto`, go on') < text.indexOf('`pool_review` with'));
+  assert.ok(text.indexOf('On `trust`, go on') < text.indexOf('`pool_review` with'));
   assert.match(text, /Do not merge/);
   assert.match(text, /Do not run code from the result unless the volunteer agrees/);
   assert.doesNotMatch(text, /`pool_submit`/);

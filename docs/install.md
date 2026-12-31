@@ -65,7 +65,7 @@ claude --plugin-dir lampadeon-kit-main/plugins/lampadeon
 ## First run
 
 1. In a Claude Code session run `/mcp`, choose `plugin:lampadeon:tracker` and sign in to the tracker. A connector to `tracker.lampadeon.org` from claude.ai has its own sign-in: if `plugin:lampadeon:tracker` is in the list, sign in to it even when the connector is connected. Skip this step only if the list shows the connector alone and it is connected.
-2. Run `/lampadeon:setup` (in Codex, ask for the Lampadeon setup skill). It checks the tools and asks once about the pace ([pacing](pacing.md)), handing in without asking, and runs on a schedule. If it cannot read your limit, it says why when it knows; tasks you start yourself still work.
+2. Run `/lampadeon:setup` (in Codex, ask for the Lampadeon setup skill). It checks the tools and asks once about the pace ([pacing](pacing.md)), how closely you want to watch ([attention](attention.md)), and runs on a schedule. If it cannot read your limit, it says why when it knows; tasks you start yourself still work.
 
 ## The loop
 
@@ -80,7 +80,7 @@ claude --plugin-dir lampadeon-kit-main/plugins/lampadeon
 
 Plain words do the same: "Do a Lampadeon task", "Hand in the Lampadeon task". Work in a folder you keep for Lampadeon, or in a clone of the task's repository; in an empty folder Claude makes the clone itself.
 
-Claude asks you only about sign-ins, keys, access and payments, and about anything outside the task's repository. During setup you choose whether it hands work in without asking or shows it to you first. To avoid confirming each step, use the permission mode **Auto**: Claude Code then checks the steps itself and stops the dangerous ones.
+By default Claude asks you only about sign-ins, keys, access and payments, and about anything outside the task's repository. To see the result before it is sent, or to agree to the plan first, choose another [attention level](attention.md). To avoid confirming each step, use the permission mode **Auto**: Claude Code then checks the steps itself and stops the dangerous ones.
 
 Nothing starts on its own unless you turn on [unattended runs](auto.md). A task is yours for 1 to 7 days, depending on its size; if you do not submit or return it by then, others can take it. Nobody reviews their own task: it becomes a review for another volunteer, and the team merges what was accepted.
 
