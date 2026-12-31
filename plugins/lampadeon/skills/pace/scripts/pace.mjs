@@ -2,15 +2,14 @@
 // Lampadeon's local memory: the volunteer's settings, and how much of the
 // weekly limit each task used. Everything stays in ~/.lampadeon on this
 // computer; nothing here is sent anywhere.
+import { spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
+import { CONFIG, HOME, LEVELS, attentionOf, levelFor, setTask } from './attention.mjs';
 import { STRATEGIES, WEEK, decide, round, typicalCost } from './rules.mjs';
 import { READERS, claudeSignedOut, currentTool } from './usage.mjs';
 
-const HOME = process.env.LAMPADEON_HOME || join(homedir(), '.lampadeon');
-const CONFIG = join(HOME, 'config.json');
 const LEDGER = join(HOME, 'ledger.jsonl');
 
 const HELP = `Usage:
@@ -20,9 +19,11 @@ const HELP = `Usage:
   pace.mjs start <task> [usage options]
   pace.mjs finish <task> [usage options]
   pace.mjs drop <task> [usage options]
+  pace.mjs attention <task> [level]  how closely the volunteer watches this task
+  pace.mjs show <task>               its result is being shown to the volunteer now
 
 Settings: strategy=${Object.keys(STRATEGIES).join('|')}  share=1..100|default
-          handin=auto|ask  auto=on|off
+          attention=${LEVELS.join('|')}  auto=on|off
 
 Usage options, when the plan's usage cannot be read automatically:
   --used <percent> --resets <date and time>  the weekly limit
@@ -39,15 +40,17 @@ const SETTINGS = {
     return v;
   },
   share: (v) => (v === 'default' ? null : percent(v, 'share', 1)),
-  handin: (v) => {
-    if (!['auto', 'ask'].includes(v)) throw new UserError('handin is auto or ask');
-    return v;
-  },
+  attention: level,
   auto: (v) => {
     if (!['on', 'off'].includes(v)) throw new UserError('auto is on or off');
     return v;
   },
 };
+
+function level(v) {
+  if (!LEVELS.includes(v)) throw new UserError(`attention is one of: ${LEVELS.join(', ')}`);
+  return v;
+}
 
 function word(v, name) {
   if (!/^[\w-]+$/.test(v)) throw new UserError(`${name} is one word: letters, digits, - and _`);
@@ -61,10 +64,11 @@ function percent(v, name, min = 0) {
 }
 
 function readConfig() {
-  const defaults = { strategy: 'cautious', share: null, handin: null, auto: 'off' };
+  const defaults = { strategy: 'cautious', share: null, attention: null, auto: 'off' };
   if (!existsSync(CONFIG)) return { ...defaults, configured: false };
   try {
-    return { ...defaults, ...JSON.parse(readFileSync(CONFIG, 'utf8')), configured: true };
+    const { handin, ...saved } = JSON.parse(readFileSync(CONFIG, 'utf8'));
+    return { ...defaults, ...saved, attention: attentionOf({ ...saved, handin }), configured: true };
   } catch {
     throw new UserError(`${CONFIG} is not valid JSON. Fix or delete it.`);
   }
@@ -163,10 +167,11 @@ async function auto(options, now) {
   if (options.used !== undefined || options.resets !== undefined || options.session !== undefined) {
     throw new UserError('An unattended run reads the limits itself; numbers cannot be typed in');
   }
-  const { auto: on, handin } = config([]);
+  const { auto: on, attention } = config([]);
   if (on !== 'on') return { allowed: false, reasons: ['Unattended runs are off.'] };
+  if (attention === 'decide') return { allowed: false, reasons: ['On the attention level "decide" the volunteer agrees to a plan first.'] };
   const result = await check(options, now);
-  return { allowed: result.verdict === 'go', handin: handin ?? 'ask', ...result };
+  return { allowed: result.verdict === 'go', attention: attention ?? 'result', ...result };
 }
 
 // A second start replaces the first: the task went back to the pool when its
@@ -188,7 +193,20 @@ async function close(event, task, options, now) {
   const cost = opened.used !== null && sameWeek ? Math.max(0, round(same.percent - opened.used)) : null;
   const entry = { event, task, at: iso(now), used: same?.percent ?? null, cost };
   record(entry);
+  setTask(task, null);
   return entry;
+}
+
+/** From here on hooks/gate.mjs waits for a message from the volunteer before the work is sent. */
+function show(task, now) {
+  const git = spawnSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8', windowsHide: true });
+  setTask(task, { shown: iso(now), answered: false, head: git.status === 0 ? git.stdout.trim() : null, session: process.env.CLAUDE_CODE_SESSION_ID ?? null });
+  return { task, attention: levelFor(task), next: 'Ask the volunteer and end your turn. Send nothing before their yes.' };
+}
+
+function attention(task, value) {
+  if (value !== undefined) setTask(task, { level: level(value) });
+  return { task, attention: levelFor(task) };
 }
 
 async function main(argv) {
@@ -205,9 +223,12 @@ async function main(argv) {
   if (command === 'config') return config(rest);
   if (command === 'check') return check(options, now);
   if (command === 'auto') return auto(options, now);
-  if (['start', 'finish', 'drop'].includes(command)) {
+  if (command === 'attention' && rest.length === 2) return attention(word(rest[0], 'task'), rest[1]);
+  if (['start', 'finish', 'drop', 'show', 'attention'].includes(command)) {
     if (rest.length !== 1) throw new UserError(`${command} takes one task key`);
     const task = word(rest[0], 'task');
+    if (command === 'show') return show(task, now);
+    if (command === 'attention') return attention(task);
     return command === 'start' ? start(task, options, now) : close(command, task, options, now);
   }
   throw new UserError(`Unknown command: ${command}\n\n${HELP}`);

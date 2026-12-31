@@ -17,6 +17,7 @@ Then, in a new session: "Do a Lampadeon task".
 | [docs/connect.md](docs/connect.md) | Connecting with one sentence |
 | [docs/install.md](docs/install.md) | Installing by hand, using the plugin |
 | [docs/pacing.md](docs/pacing.md) | How it respects your weekly limit |
+| [docs/attention.md](docs/attention.md) | How closely you watch the work |
 | [docs/auto.md](docs/auto.md) | Starting tasks on a schedule, off by default |
 | [docs/task-template.md](docs/task-template.md) | How to write a task a volunteer can do |
 | [plugins/lampadeon](plugins/lampadeon/README.md) | The plugin |

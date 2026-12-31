@@ -4,7 +4,7 @@ For [Lampadeon](https://lampadeon.org) volunteers: people who do tasks for non-p
 
 Write "Do a Lampadeon task", or use the commands:
 
-- `/lampadeon:setup` checks the tools and saves your settings.
+- `/lampadeon:setup` checks the tools and saves your settings, such as whether you see the work before it is sent.
 - `/lampadeon:next` takes a task from the tracker, does it and hands it in.
 - `/lampadeon:submit` hands in what is ready, or returns the task.
 - `/lampadeon:review` checks someone else's work against its task and gives the verdict.

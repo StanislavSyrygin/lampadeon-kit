@@ -113,11 +113,13 @@ test('an unattended run needs the switch, limits read by itself, and room', () =
 
 test('work is handed in without asking only after the volunteer chose it', () => {
   const claude = standIn('claude', `console.log('${JSON.stringify({ usage_report: { rate_limits: { limits: [{ kind: 'weekly_all', percent: 5, resets_at: resets }] } } })}')`);
-  assert.equal(pace(['config', 'auto=on']).out.handin, null);
-  assert.equal(pace(['auto'], claude).out.handin, 'ask');
-  assert.equal(pace(['config', 'handin=always']).status, 2);
-  pace(['config', 'handin=auto']);
-  assert.equal(pace(['auto'], claude).out.handin, 'auto');
+  assert.equal(pace(['config', 'auto=on']).out.attention, null);
+  assert.equal(pace(['auto'], claude).out.attention, 'result');
+  assert.equal(pace(['config', 'attention=never']).status, 2);
+  pace(['config', 'attention=trust']);
+  assert.equal(pace(['auto'], claude).out.attention, 'trust');
+  pace(['config', 'attention=decide']);
+  assert.equal(pace(['auto'], claude).out.allowed, false);
 });
 
 test('a task taken again is measured from the last start', () => {

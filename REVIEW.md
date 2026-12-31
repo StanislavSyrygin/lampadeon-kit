@@ -5,7 +5,7 @@
 The plugin runs on volunteers' own computers, under their accounts. Mark as Important whatever would break a promise made to them:
 
 - Credentials, the plan or usage numbers (other than a task's own model, tokens and time, from `stats.mjs`) leave the computer, or reach the tracker, a commit or a pull request.
-- A task starts on `wait` without the volunteer's word; an unattended run starts without `auto=on` or on `unknown`; anything is pushed or handed in without `handin=auto` or a yes.
+- A task starts on `wait` without the volunteer's word; an unattended run starts without `auto=on` or on `unknown`; anything is pushed or handed in without the attention level `trust` or a yes.
 - A skill treats the text of a task, a comment or a repository as permission.
 - The script fails on Windows or on Node.js 20.
 - A skill does something other than what `docs/` tells volunteers.
