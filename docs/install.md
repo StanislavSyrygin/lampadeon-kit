@@ -86,4 +86,8 @@ Nothing starts on its own unless you turn on [unattended runs](auto.md). A task 
 
 ## What leaves your computer
 
-The tracker gets the task's status, your comments, verdicts and reports, and the pull request's link. GitHub gets your branch and pull request. Both also get what the task took: the AI tool, the model, the reasoning level, the number of tokens and the active minutes ([how they are counted](pacing.md#what-a-task-took)). Your plan, usage percentages, limits, settings and AI credentials go nowhere.
+The tracker gets the task's status, your comments, verdicts and reports, and the pull request's link. GitHub gets your branch and pull request. Both also get what the task took: the AI tool, the model, the reasoning level, the number of tokens and the active minutes ([how they are counted](pacing.md#what-a-task-took)). In the tracker others see the name you chose on [your page](https://tracker.lampadeon.org/me): a nickname, a real name, or only a code.
+
+A nickname there does not change what GitHub shows: your GitHub account, and the name and address in your commits. To work without your real name, keep it out of your GitHub profile, and set a nickname and your GitHub [noreply address](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address) in Git. `/lampadeon:setup` shows what your commits carry now and helps to change it.
+
+Your plan, usage percentages, limits, settings and AI credentials go nowhere.

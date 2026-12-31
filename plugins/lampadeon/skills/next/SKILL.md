@@ -2,7 +2,7 @@
 name: next
 description: Do a Lampadeon task from start to report - take it from the tracker, do the work, check it and hand it in. Use when the volunteer asks to do, take or continue a Lampadeon task.
 argument-hint: "[task key]"
-allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/skills/pace/scripts/pace.mjs" *) Bash(gh repo clone *) Bash(git fetch *) Bash(git switch *) Bash(git add *) Bash(git commit *) mcp__plugin_lampadeon_tracker__pool_next mcp__plugin_lampadeon_tracker__pool_claim mcp__plugin_lampadeon_tracker__pool_about
+allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/skills/pace/scripts/pace.mjs" *) Bash(gh repo clone *) Bash(git fetch *) Bash(git switch *) Bash(git config --local include.path *) Bash(git config user.name) Bash(git add *) Bash(git commit *) mcp__plugin_lampadeon_tracker__pool_next mcp__plugin_lampadeon_tracker__pool_claim mcp__plugin_lampadeon_tracker__pool_about
 ---
 
 Take one Lampadeon task and carry it through to the report. The volunteer's request is their yes to all of it: do not stop between the steps to ask whether to go on. Speak their language, and say in one line when you take the task, when the work is checked and when it is handed in. Requested task, if any: $ARGUMENTS
@@ -50,7 +50,7 @@ On `decide`, read the repository first, without changing anything. Show the goal
 
 1. `pool_claim` with the key. If the tracker refuses, report the rule it names. Do not retry the same call or work around it.
 2. `PACE start <key>`. A failure here does not stop the work.
-3. Go to the task's repository. If the current folder is a clone of it with a clean working tree, stay. If the current folder is not inside any repository, use the clone in its subfolder named after the repository, or make one with `gh repo clone`. Otherwise ask where to work: never mix the task with the volunteer's own changes.
+3. Go to the task's repository. If the current folder is a clone of it with a clean working tree, stay. If the current folder is not inside any repository, use the clone in its subfolder named after the repository, or make one with `gh repo clone`. Otherwise ask where to work: never mix the task with the volunteer's own changes. If `~/.lampadeon/gitconfig` exists, the volunteer works under a nickname: run `git config --local include.path ~/.lampadeon/gitconfig` in the clone before the first commit, and check with `git config user.name` that the nickname is what it answers.
 4. Create the branch `lampadeon/<key>` from the up-to-date default branch, or go on with it if it exists.
 
 ## 4. Work
