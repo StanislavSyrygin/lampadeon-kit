@@ -22,6 +22,7 @@ const isBoilerplate = (line) =>
   /^_Requested by \*\*/.test(line) ||
   /Generated with \[Claude Code\]/.test(line) ||
   /^https:\/\/claude\.ai\/code\/session_/.test(line) ||
+  /^AI run:/.test(line) ||
   /^Architecture checkpoint:/.test(line);
 
 /** Text with quoted material removed: `code`, fenced blocks, «…», "…", quote blocks. */

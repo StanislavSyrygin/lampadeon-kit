@@ -8,7 +8,7 @@ const errors = (r) => r.errors.length;
 const none = { errors: [], warnings: [] };
 
 test('pr-body: length counts the text, not the attribution and footer', () => {
-  const footer = '<!-- claude-projects-attribution: {} -->\n_Requested by **X** · y_\n🤖 Generated with [Claude Code](https://claude.com/claude-code)';
+  const footer = '<!-- claude-projects-attribution: {} -->\n_Requested by **X** · y_\nAI run: tool · model\n🤖 Generated with [Claude Code](https://claude.com/claude-code)';
   assert.deepEqual(rules.prBody(`Short.\nArchitecture checkpoint: none — x\n${footer}`, []), none);
   assert.equal(errors(rules.prBody('x'.repeat(801), [])), 1);
   assert.equal(errors(rules.prBody(footer, [])), 1);

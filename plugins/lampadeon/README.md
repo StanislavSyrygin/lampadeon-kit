@@ -11,4 +11,4 @@ Write "Do a Lampadeon task", or use the commands:
 - `/lampadeon:pace` tells whether your plan's weekly limit leaves room for a task.
 - `lampadeon:auto` is for a schedule you make yourself: it does a small task while you are away. Off by default.
 
-It needs Node.js 20 or newer, Git and GitHub CLI, and connects to the Lampadeon tracker at `tracker.lampadeon.org`. Your settings and usage stay on your computer. Installation: [docs/install.md](https://github.com/StanislavSyrygin/lampadeon-kit/blob/main/docs/install.md).
+It needs Node.js 20 or newer, Git and GitHub CLI, and connects to the Lampadeon tracker at `tracker.lampadeon.org`. Your settings, plan and limits stay on your computer; a handed-in task names the model, the tokens and the time it took. Installation: [docs/install.md](https://github.com/StanislavSyrygin/lampadeon-kit/blob/main/docs/install.md).

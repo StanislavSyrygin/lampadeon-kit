@@ -48,6 +48,8 @@ test('handing in without asking depends on the setting', () => {
   const submit = read(new URL('submit/SKILL.md', skillsDir));
   assert.ok(submit.indexOf('`handin` `auto`, go on') < submit.indexOf('`gh pr create'));
   assert.match(submit, /Do not merge/);
+  assert.ok(submit.indexOf('stats.mjs" <key>`') < submit.indexOf('`gh pr create'));
+  assert.match(submit, /this never holds up a hand-in/);
 });
 
 test('an unattended run asks the gate first and pushes only with the setting', () => {
