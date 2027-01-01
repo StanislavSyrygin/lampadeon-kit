@@ -18,7 +18,7 @@ On `result` and `decide`, ask for changes, or make them yourself in the task's b
 
 ## What holds the work back
 
-In Claude Code this is not only an instruction to the model. The plugin checks each push of a task's branch, each pull request from it, and each hand-in to the tracker, and refuses until the result was shown and you have written something after that. It cannot tell a yes from a no; Claude has to. It is a guard against haste, not against a program that means to get around it. Pushes in your other projects are not touched. When Claude is about to choose a less watchful level, Claude Code asks you to confirm it.
+In Claude Code this is not only an instruction to the model. The plugin checks each push of a task's branch, each pull request from it, and each hand-in to the tracker, and refuses until the result was shown and you have written something after that. A commit and its push in one command are refused too: you could not have seen that commit. It cannot tell a yes from a no; Claude has to. It is a guard against haste, not against a program that means to get around it. Pushes in your other projects are not touched. When Claude is about to choose a less watchful level, Claude Code asks you to confirm it.
 
 In Codex there is no such check yet, only the instruction.
 
