@@ -19,8 +19,8 @@ Hand in the Lampadeon task being worked on. Speak the volunteer's language. Argu
 6. Push the branch (to the volunteer's fork when they cannot push to the repository), and open the pull request with `gh pr create --title ... --body-file ...`.
 7. Wait for its checks with `gh pr checks --watch`. If one fails because of this change, fix it and push again, twice at most; on a level other than `trust` the new commit is shown first, as in step 5. If it still fails, say so in the summary.
 8. `pool_submit` with the key, the pull request's link, `run` from step 3 (if the tool has that argument) and a summary: what was done, each criterion with how it was checked, the choices you made, and what is doubtful. If the tracker refuses, report the rule it names. Do not merge: another person reviews it.
-9. `PACE finish <key>`. If it answers that the task was not started here, go on.
-10. Give the volunteer the pull request's link and, in two or three lines, what was done and what the reviewer should look at.
+9. `PACE finish <key>`, with `--watch <token>` if the tracker's answer has `watch`: then Claude Code tells the volunteer when the work comes back. If it answers that the task was not started here, go on.
+10. Give the volunteer the pull request's link and, in two or three lines, what was done and what the reviewer should look at. If the work is returned, they are told when Claude Code opens, and "Continue my Lampadeon task" goes on with it.
 
 ## Drop
 
