@@ -7,6 +7,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } fr
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { CONFIG, HOME, LEVELS, attentionOf, levelFor, setTask } from './attention.mjs';
+import { TOKEN, setHandedIn } from './handed-in.mjs';
 import { STRATEGIES, WEEK, decide, round, typicalCost } from './rules.mjs';
 import { READERS, claudeSignedOut, currentTool } from './usage.mjs';
 
@@ -17,7 +18,8 @@ const HELP = `Usage:
   pace.mjs check [usage options]     may a Lampadeon task start now?
   pace.mjs auto                      may an unattended run start now?
   pace.mjs start <task> [usage options]
-  pace.mjs finish <task> [usage options]
+  pace.mjs finish <task> [--watch <token>] [usage options]
+                                     the token is "watch" in the answer of pool_submit
   pace.mjs drop <task> [usage options]
   pace.mjs attention <task> [level]  how closely the volunteer watches this task
   pace.mjs show <task>               its result is being shown to the volunteer now
@@ -215,7 +217,7 @@ async function main(argv) {
     allowPositionals: true,
     options: {
       used: { type: 'string' }, resets: { type: 'string' }, session: { type: 'string' },
-      model: { type: 'string' }, tool: { type: 'string' }, help: { type: 'boolean', short: 'h' },
+      model: { type: 'string' }, tool: { type: 'string' }, watch: { type: 'string' }, help: { type: 'boolean', short: 'h' },
     },
   });
   if (options.help || !command) return HELP;
@@ -229,6 +231,9 @@ async function main(argv) {
     const task = word(rest[0], 'task');
     if (command === 'show') return show(task, now);
     if (command === 'attention') return attention(task);
+    // First of all: the rest may fail on limits that cannot be read.
+    if (options.watch !== undefined && !(command === 'finish' && TOKEN.test(options.watch))) throw new UserError('--watch is the token from pool_submit, and goes with finish');
+    if (command !== 'start') setHandedIn(task, options.watch ?? null);
     return command === 'start' ? start(task, options, now) : close(command, task, options, now);
   }
   throw new UserError(`Unknown command: ${command}\n\n${HELP}`);

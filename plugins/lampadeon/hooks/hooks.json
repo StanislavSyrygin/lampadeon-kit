@@ -1,6 +1,9 @@
 {
-  "description": "Holds back a Lampadeon task's result until the volunteer has seen it, on the attention levels that ask for that",
+  "description": "Tells the volunteer when handed-in work came back, and holds back a task's result until they have seen it, on the attention levels that ask for that",
   "hooks": {
+    "SessionStart": [
+      { "matcher": "startup|resume|clear", "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/returned.mjs"], "timeout": 10 }] }
+    ],
     "UserPromptSubmit": [
       { "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/gate.mjs"], "timeout": 10 }] }
     ],
