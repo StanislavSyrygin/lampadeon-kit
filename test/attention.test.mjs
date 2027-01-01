@@ -65,6 +65,42 @@ test('commits made after the answer are shown again', () => {
   assert.match(bash(PUSH), /has not seen/);
 });
 
+const PLUGIN = 'node "/home/me/.claude/plugins/cache/lampadeon/lampadeon/0.10.0/skills/pace/scripts/stats.mjs" t1';
+
+test('the path of the installed plugin is not taken for a task', () => {
+  const both = [PUSH, `${PLUGIN}\n${PUSH}`, `${PLUGIN} && git push`, `${PLUGIN}; gh pr create --head me:lampadeon/t1`];
+  // The settings trust, the volunteer asked to see this one task.
+  pace('config', 'attention=trust');
+  pace('attention', 't1', 'result');
+  for (const command of both) assert.match(bash(command), /see task t1 /, command);
+  pace('config', 'attention=result');
+  pace('show', 't1');
+  says();
+  for (const command of both) assert.equal(bash(command), null, command);
+});
+
+test('the task is the one that is pushed, not one that is mentioned', () => {
+  pace('config', 'attention=trust');
+  pace('attention', 't1', 'result');
+  for (const command of ['git fetch origin lampadeon/t2; git push', 'gh pr create --title "after lampadeon/t2"', 'echo "don\'t" && git push && echo \'x\'']) {
+    assert.match(bash(command), /task t1 /, command);
+  }
+  assert.equal(bash('git push origin lampadeon/t2'), null);
+  git('switch', '-q', '-c', 'main');
+  for (const command of ['git switch lampadeon/t1 && git push', 'git push origin HEAD:refs/heads/lampadeon/t1', 'git push fork +lampadeon/t1']) {
+    assert.match(bash(command), /task t1 /, command);
+  }
+  assert.equal(bash(`${PLUGIN}; git push`), null);
+});
+
+test('a commit and its push in one command are held back', () => {
+  pace('config', 'attention=result');
+  pace('show', 't1');
+  says();
+  assert.match(bash('git commit -am fix && git push'), /Commit in a command of its own/);
+  assert.equal(bash('git push'), null);
+});
+
 test('without a setting the volunteer is asked', () => {
   assert.match(bash('git push'), /wants to see/);
   assert.match(gate('mcp__plugin_lampadeon_tracker__pool_review', { key: 't9' }), /t9/);
